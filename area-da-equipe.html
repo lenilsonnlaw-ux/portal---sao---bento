@@ -1,4 +1,12 @@
-var(--line);margin-top:26px}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Área da equipe | Portal de São Bento</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin-top:26px}
 .admin .tabs button{margin:0;border-radius:10px 10px 0 0;background:var(--tint);color:var(--ink)}
 .admin .tabs button[aria-selected=true]{background:var(--blue);color:#fff}
 .panel[hidden],.hide{display:none!important}
@@ -86,11 +94,11 @@ var(--line);margin-top:26px}
 <label>Categoria <select name="categoria"><option>Comércio</option><option>Gastronomia</option><option>Hospedagem</option><option>Passeios</option><option>Serviços</option></select></label>
 <label>Etiqueta no card (ex.: Açougue, Pousada) <input name="tag" maxlength="40"></label>
 <label>Plano de anúncio <select name="plano">
-  <option value="A">A • Banner principal (1200 × 300)</option>
-  <option value="B">B • Card premium (900 × 600)</option>
-  <option value="C">C • Faixa secundária (1200 × 180)</option>
-  <option value="D">D • Card intermediário (450 × 300)</option>
-  <option value="E" selected>E • Card compacto (225 × 150)</option>
+  <option value="A">A · Banner principal (1200 × 300)</option>
+  <option value="B">B · Card premium (900 × 600)</option>
+  <option value="C">C · Faixa secundária (1200 × 180)</option>
+  <option value="D">D · Card intermediário (450 × 300)</option>
+  <option value="E" selected>E · Card compacto (225 × 150)</option>
 </select></label>
 <label>Status <select name="status"><option value="ativo">Ativo</option><option value="proposta">Proposta enviada</option><option value="pausado">Pausado</option><option value="encerrado">Encerrado</option></select></label>
 <label>Vencimento <input name="vencimento" type="date"></label>
@@ -185,7 +193,7 @@ function ligarFoto(input, box, info, status, guardar) {
       if (!r) return;
       guardar(r);
       box.querySelector("img").src = r.preview;
-      info.textContent = `Foto pronta: ${r.w} × ${r.h} px • ${Math.max(1, Math.round(r.blob.size / 1024))} KB (JPG)`;
+      info.textContent = `Foto pronta: ${r.w} × ${r.h} px · ${Math.max(1, Math.round(r.blob.size / 1024))} KB (JPG)`;
       box.classList.remove("hide");
     } catch (e) { status.textContent = e.message; input.value = ""; }
   });
@@ -249,7 +257,7 @@ function listar() {
   const l = todos(), s = l.map(situacao);
   const n = c => s.filter(x => x[0] === c).length;
   $("#stats").innerHTML = `<span>${l.length} cadastrados</span><span>${n("b-ativo") + n("b-vence")} no ar</span><span>${n("b-vence")} vencendo em 15 dias</span><span>${n("b-vencido")} vencidos</span><span>${n("b-off")} fora do ar</span>`;
-  $("#plist").innerHTML = l.map((p, i) => `<div class="pitem"><div><strong>${esc(p.nome)}</strong><span class="badge ${s[i][0]}">${esc(s[i][1])}</span><small>Plano ${esc(p.plano)} • ${esc(PLANO[p.plano] || "")} • ${esc(p.categoria)}${p.vencimento ? " • vence " + p.vencimento.split("-").reverse().join("/") : ""}${p._json ? "" : " • cadastro de lançamento"}</small></div><div class="actions"><button type="button" class="btn-sec" data-ed="${esc(p.id)}">Editar</button>${p._json ? `<button type="button" class="btn-del" data-rm="${esc(p.id)}">${p._base ? "Desfazer alterações" : "Remover"}</button>` : ""}</div></div>`).join("");
+  $("#plist").innerHTML = l.map((p, i) => `<div class="pitem"><div><strong>${esc(p.nome)}</strong><span class="badge ${s[i][0]}">${esc(s[i][1])}</span><small>Plano ${esc(p.plano)} · ${esc(PLANO[p.plano] || "")} · ${esc(p.categoria)}${p.vencimento ? " · vence " + p.vencimento.split("-").reverse().join("/") : ""}${p._json ? "" : " · cadastro de lançamento"}</small></div><div class="actions"><button type="button" class="btn-sec" data-ed="${esc(p.id)}">Editar</button>${p._json ? `<button type="button" class="btn-del" data-rm="${esc(p.id)}">${p._base ? "Desfazer alterações" : "Remover"}</button>` : ""}</div></div>`).join("");
 }
 function limpar() {
   editando = null; fotoP = null; $("#crm").reset(); $("#fotoPrevP").classList.add("hide");
@@ -324,4 +332,3 @@ fetch("parceiros.json", {cache: "no-store"})
 </script>
 </body>
 </html>
-
