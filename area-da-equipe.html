@@ -1,0 +1,327 @@
+var(--line);margin-top:26px}
+.admin .tabs button{margin:0;border-radius:10px 10px 0 0;background:var(--tint);color:var(--ink)}
+.admin .tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.panel[hidden],.hide{display:none!important}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.preview{display:flex;gap:14px;align-items:center;background:var(--tint2);border-radius:10px;padding:10px;font-size:14px;color:var(--soft)}
+.preview img{width:120px;height:80px;object-fit:cover;border-radius:8px;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.admin .actions button{margin:0}
+.admin .btn-sec{background:var(--tint);color:var(--ink)}
+.admin .btn-sec:hover{background:#d9e9f7;color:var(--ink)}
+.admin .btn-del{background:#fee2e2;color:#991b1b}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.stats span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;color:var(--ink);font-size:14px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pitem{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pitem strong{color:var(--ink)}
+.pitem small{display:block;color:var(--muted);font-size:13px}
+.admin .pitem button{padding:8px 14px;font-size:14px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.b-ativo{background:#dcfce7;color:#166534}.b-vence{background:#fef3c7;color:#92400e}.b-off{background:#e2e8f0;color:#334155}.b-vencido{background:#fee2e2;color:#991b1b}
+.admin label.check{flex-direction:row;align-items:center;gap:10px}
+.admin label.check input{width:20px;height:20px}
+.aviso{background:#fef3c7;color:#78350f;border-radius:10px;padding:12px 16px;font-size:14.5px}
+</style>
+</head>
+<body>
+<main class="wrap admin">
+<a href="index.html">Voltar ao portal</a>
+<h1>Área da equipe</h1>
+<p>Esta página prepara notícias e o cadastro de parceiros. Ela não faz login e não publica sozinha: o conteúdo só entra no ar quando alguém com permissão salva os arquivos no GitHub.</p>
+
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-tab="painel-noticias">Notícias</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="painel-crm">Parceiros e anunciantes (CRM)</button>
+</div>
+
+<!-- ===================== NOTÍCIAS ===================== -->
+<section class="panel" id="painel-noticias" role="tabpanel">
+<ol>
+<li>Preencha o formulário. Se tiver foto, escolha do computador ou do celular: ela é convertida em JPG leve automaticamente.</li>
+<li>Clique em <strong>Gerar conteúdo</strong>. Baixe a foto pronta e o novo <code>noticias.json</code> (ou copie o conteúdo).</li>
+<li>No GitHub, abra a pasta <code>midia</code>, clique em <strong>Add file → Upload files</strong> e envie a foto com o mesmo nome.</li>
+<li>Na raiz do repositório, envie o <code>noticias.json</code> baixado (ou edite o arquivo e cole o conteúdo) e clique em <strong>Commit changes</strong>.</li>
+</ol>
+<form id="editor">
+<label>Título <input name="titulo" required maxlength="180"></label>
+<label>Resumo <input name="resumo" maxlength="260"></label>
+<div class="row2">
+<label>Editoria <select name="categoria"><option>Comunidade</option><option>Turismo</option><option>Entrevistas</option><option>Gastronomia</option><option>Agenda</option><option>Empregos</option></select></label>
+<label>Autor <input name="autor" required maxlength="100"></label>
+</div>
+<label>Foto do computador ou celular <input id="fotoArquivo" type="file" accept="image/*"></label>
+<div class="preview hide" id="fotoPrev"><img alt=""><span id="fotoInfo"></span></div>
+<label>Ou endereço da foto na internet (opcional, HTTPS) <input name="fotoUrl" type="url" pattern="https://.*"></label>
+<label>Descrição da foto (obrigatória se houver foto) <input name="alt" maxlength="220"></label>
+<label>Texto da matéria <textarea name="texto" required></textarea></label>
+<button type="submit">Gerar conteúdo</button>
+</form>
+<p id="statusN" role="status"></p>
+<div class="actions hide" id="acoesN">
+  <button type="button" id="baixarFotoN">Baixar foto pronta</button>
+  <button type="button" id="baixarJsonN">Baixar noticias.json</button>
+  <button type="button" class="btn-sec" id="copiarN">Copiar conteúdo</button>
+</div>
+<label style="margin-top:14px">Conteúdo completo para <code>noticias.json</code><textarea id="resultadoN" class="resultado" readonly></textarea></label>
+<p style="font-size:14px;color:var(--muted)">As três matérias de lançamento ficam em <code>materias.js</code>, não neste formulário. A data é gravada automaticamente no dia em que o conteúdo é gerado.</p>
+</section>
+
+<!-- ===================== CRM ===================== -->
+<section class="panel" id="painel-crm" role="tabpanel" hidden>
+<p class="aviso">O arquivo <code>parceiros.json</code> fica público junto com o site. Não registre valores de contrato, CPF, CNPJ ou anotações internas.</p>
+<ol>
+<li>Clique em <strong>Editar</strong> num parceiro da lista ou preencha o formulário para cadastrar um novo.</li>
+<li>Clique em <strong>Salvar no cadastro</strong>. Baixe o novo <code>parceiros.json</code> e, se escolheu imagem, a imagem pronta.</li>
+<li>No GitHub, envie a imagem para a pasta <code>midia</code> e o <code>parceiros.json</code> para a raiz. Clique em <strong>Commit changes</strong>.</li>
+</ol>
+<p>No portal, o parceiro aparece sozinho enquanto o status for <strong>Ativo</strong> e o vencimento não tiver passado. Plano A entra no banner principal, C na faixa do rodapé, e B, D e E na Vitrine Comercial. Todos ganham página de perfil e entram no Guia Comercial.</p>
+<div class="stats" id="stats"></div>
+<div class="plist" id="plist"></div>
+
+<form id="crm">
+<h2 id="crmTitulo" style="margin:0">Novo parceiro</h2>
+<div class="row2">
+<label>Nome da empresa <input name="nome" required maxlength="120"></label>
+<label>Categoria <select name="categoria"><option>Comércio</option><option>Gastronomia</option><option>Hospedagem</option><option>Passeios</option><option>Serviços</option></select></label>
+<label>Etiqueta no card (ex.: Açougue, Pousada) <input name="tag" maxlength="40"></label>
+<label>Plano de anúncio <select name="plano">
+  <option value="A">A • Banner principal (1200 × 300)</option>
+  <option value="B">B • Card premium (900 × 600)</option>
+  <option value="C">C • Faixa secundária (1200 × 180)</option>
+  <option value="D">D • Card intermediário (450 × 300)</option>
+  <option value="E" selected>E • Card compacto (225 × 150)</option>
+</select></label>
+<label>Status <select name="status"><option value="ativo">Ativo</option><option value="proposta">Proposta enviada</option><option value="pausado">Pausado</option><option value="encerrado">Encerrado</option></select></label>
+<label>Vencimento <input name="vencimento" type="date"></label>
+</div>
+<label>Chamada (frase curta do anúncio) <input name="chamada" maxlength="140"></label>
+<label>Descrição <textarea name="desc" style="min-height:90px" maxlength="600"></textarea></label>
+<div class="row2">
+<label>WhatsApp (um por linha) <textarea name="whatsapp" style="min-height:70px" placeholder="(82) 99999-9999"></textarea></label>
+<label>Instagram (um por linha, sem @) <textarea name="instagram" style="min-height:70px"></textarea></label>
+<label>Site (opcional, com https://) <input name="site" type="url" pattern="https://.*"></label>
+<label>Endereço (opcional) <input name="endereco" maxlength="160"></label>
+</div>
+<label>Imagem do anúncio (computador ou celular) <input id="fotoParceiro" type="file" accept="image/*"></label>
+<div class="preview hide" id="fotoPrevP"><img alt=""><span id="fotoInfoP"></span></div>
+<label class="check"><input type="checkbox" name="preencher"> Imagem ocupa o card inteiro (sem faixas vazias)</label>
+<div class="actions">
+  <button type="submit">Salvar no cadastro</button>
+  <button type="button" class="btn-sec" id="novoP">Limpar formulário</button>
+</div>
+</form>
+<p id="statusC" role="status"></p>
+<div class="actions hide" id="acoesC">
+  <button type="button" id="baixarFotoC">Baixar imagem pronta</button>
+  <button type="button" id="baixarJsonC">Baixar parceiros.json</button>
+  <button type="button" class="btn-sec" id="copiarC">Copiar conteúdo</button>
+</div>
+<label style="margin-top:14px">Conteúdo completo para <code>parceiros.json</code><textarea id="resultadoC" class="resultado" readonly></textarea></label>
+</section>
+
+<details><summary>Arquivos de mídia do lançamento para guardar no repositório</summary><p>Abra cada original e salve com o nome completo mostrado abaixo. No GitHub, envie os arquivos por <strong>Upload files</strong>, na pasta <code>midia/</code>. O site usa os arquivos locais primeiro; sem eles, tenta carregar do site anterior.</p><ul id="arquivos"></ul></details>
+</main>
+<script src="whatsapp.js"></script>
+<script src="midia.js"></script>
+<script src="anunciantes.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");
+const hoje = () => new Date().toLocaleDateString("sv-SE", {timeZone: "America/Maceio"});
+const dataBR = () => new Date().toLocaleDateString("pt-BR", {day: "numeric", month: "short", year: "numeric", timeZone: "America/Maceio"}).replace(/\./g, "").replace(/ de /g, " ");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+for (const name of Object.values(MIDIA)) {
+  const li = document.createElement("li"), a = document.createElement("a");
+  a.href = "https://portalsaobento.floot.app/_cdn/static/" + encodeURIComponent(name);
+  a.textContent = name; a.target = "_blank"; a.rel = "noreferrer";
+  li.append(a); $("#arquivos").append(li);
+}
+
+// Abas
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== b.dataset.tab);
+});
+
+function baixar(nome, conteudo) {
+  const blob = conteudo instanceof Blob ? conteudo : new Blob([conteudo], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+async function copiar(campo, status) {
+  if (!campo.value) return;
+  try { await navigator.clipboard.writeText(campo.value); status.textContent = "Conteúdo copiado."; }
+  catch { campo.focus(); campo.select(); status.textContent = "Selecione e copie o conteúdo do campo."; }
+}
+
+// Converte a foto escolhida em JPG leve (máx. 1600 px de largura)
+function prepararFoto(file, maxW) {
+  return new Promise((ok, erro) => {
+    if (!file) return ok(null);
+    if (!/^image\//.test(file.type)) return erro(Error("Escolha um arquivo de imagem (JPG, PNG ou WEBP)."));
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, maxW / im.naturalWidth);
+      const w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? ok({blob: b, w, h, preview: c.toDataURL("image/jpeg", .6)}) : erro(Error("Não consegui converter a foto.")), "image/jpeg", .82);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); erro(Error("Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.")); };
+    im.src = url;
+  });
+}
+function ligarFoto(input, box, info, status, guardar) {
+  input.addEventListener("change", async () => {
+    guardar(null); box.classList.add("hide");
+    try {
+      const r = await prepararFoto(input.files[0], 1600);
+      if (!r) return;
+      guardar(r);
+      box.querySelector("img").src = r.preview;
+      info.textContent = `Foto pronta: ${r.w} × ${r.h} px • ${Math.max(1, Math.round(r.blob.size / 1024))} KB (JPG)`;
+      box.classList.remove("hide");
+    } catch (e) { status.textContent = e.message; input.value = ""; }
+  });
+}
+
+// ---------- Notícias ----------
+let fotoN = null, nomeFotoN = "";
+ligarFoto($("#fotoArquivo"), $("#fotoPrev"), $("#fotoInfo"), $("#statusN"), r => fotoN = r);
+$("#editor").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.currentTarget.elements, st = $("#statusN");
+  $("#resultadoN").value = ""; $("#acoesN").classList.add("hide");
+  const n = {};
+  for (const k of ["titulo", "resumo", "categoria", "autor", "alt", "texto"]) n[k] = f[k].value.trim();
+  if (!n.titulo || !n.autor || !n.texto) { st.textContent = "Preencha título, autor e texto."; return; }
+  const url = f.fotoUrl.value.trim();
+  nomeFotoN = "";
+  if (fotoN) { nomeFotoN = "noticia-" + (slug(n.titulo) || "foto") + "-" + hoje().replace(/-/g, "") + ".jpg"; n.foto = "midia/" + nomeFotoN; }
+  else if (url) { if (!/^https:\/\//.test(url)) { st.textContent = "O endereço da foto precisa começar com https://"; return; } n.foto = url; }
+  if (n.foto && !n.alt) { st.textContent = "Descreva a foto para acessibilidade."; return; }
+  if (!n.foto) delete n.alt;
+  n.id = (slug(n.titulo) || "materia") + "-" + Date.now().toString(36);
+  n.data = dataBR();
+  n.publicadoEm = new Date().toISOString();
+  try {
+    const r = await fetch("noticias.json", {cache: "no-store"}); if (!r.ok) throw Error();
+    const d = await r.json(); if (!Array.isArray(d)) throw Error();
+    $("#resultadoN").value = JSON.stringify([n, ...d], null, 2) + "\n";
+    $("#baixarFotoN").classList.toggle("hide", !fotoN);
+    $("#baixarFotoN").textContent = fotoN ? "Baixar foto pronta (" + nomeFotoN + ")" : "";
+    $("#acoesN").classList.remove("hide");
+    st.textContent = fotoN ? "Pronto. Envie a foto para a pasta midia e o noticias.json para a raiz do repositório." : "Pronto. Envie o noticias.json para a raiz do repositório.";
+  } catch { st.textContent = "Não consegui carregar noticias.json. Não substitua o arquivo sem conferir o conteúdo atual."; }
+});
+$("#baixarFotoN").onclick = () => fotoN && baixar(nomeFotoN, fotoN.blob);
+$("#baixarJsonN").onclick = () => $("#resultadoN").value && baixar("noticias.json", $("#resultadoN").value);
+$("#copiarN").onclick = () => copiar($("#resultadoN"), $("#statusN"));
+
+// ---------- CRM ----------
+let parceiros = [], crmOk = false, editando = null, fotoP = null, nomeFotoP = "";
+const PLANO = {A: "Banner principal", B: "Card premium", C: "Faixa secundária", D: "Card intermediário", E: "Card compacto"};
+const STATUS = {ativo: "Ativo", proposta: "Proposta", pausado: "Pausado", encerrado: "Encerrado"};
+ligarFoto($("#fotoParceiro"), $("#fotoPrevP"), $("#fotoInfoP"), $("#statusC"), r => fotoP = r);
+
+function todos() {
+  const m = new Map();
+  for (const [id, x] of Object.entries(ANUNCIANTES_BASE)) m.set(id, {id, nome: x.nome, categoria: x.categoria, tag: x.tag, plano: x.plano, status: "ativo", vencimento: "", whatsapp: x.whatsapp || [], instagram: x.instagram || [], site: x.site || "", endereco: x.endereco || "", chamada: x.chamada || "", desc: x.desc || "", imagem: "", preencher: !!x.preencher, _base: true});
+  for (const p of parceiros) m.set(p.id, {...(m.get(p.id) || {}), ...p, _json: true});
+  return [...m.values()].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+}
+function situacao(p) {
+  if (p.status !== "ativo") return ["b-off", STATUS[p.status] || p.status];
+  if (p.vencimento) {
+    const dias = Math.round((new Date(p.vencimento + "T12:00:00") - new Date(hoje() + "T12:00:00")) / 864e5);
+    if (dias < 0) return ["b-vencido", "Vencido"];
+    if (dias <= 15) return ["b-vence", dias === 0 ? "Vence hoje" : "Vence em " + dias + (dias === 1 ? " dia" : " dias")];
+  }
+  return ["b-ativo", "Ativo"];
+}
+function listar() {
+  const l = todos(), s = l.map(situacao);
+  const n = c => s.filter(x => x[0] === c).length;
+  $("#stats").innerHTML = `<span>${l.length} cadastrados</span><span>${n("b-ativo") + n("b-vence")} no ar</span><span>${n("b-vence")} vencendo em 15 dias</span><span>${n("b-vencido")} vencidos</span><span>${n("b-off")} fora do ar</span>`;
+  $("#plist").innerHTML = l.map((p, i) => `<div class="pitem"><div><strong>${esc(p.nome)}</strong><span class="badge ${s[i][0]}">${esc(s[i][1])}</span><small>Plano ${esc(p.plano)} • ${esc(PLANO[p.plano] || "")} • ${esc(p.categoria)}${p.vencimento ? " • vence " + p.vencimento.split("-").reverse().join("/") : ""}${p._json ? "" : " • cadastro de lançamento"}</small></div><div class="actions"><button type="button" class="btn-sec" data-ed="${esc(p.id)}">Editar</button>${p._json ? `<button type="button" class="btn-del" data-rm="${esc(p.id)}">${p._base ? "Desfazer alterações" : "Remover"}</button>` : ""}</div></div>`).join("");
+}
+function limpar() {
+  editando = null; fotoP = null; $("#crm").reset(); $("#fotoPrevP").classList.add("hide");
+  $("#crmTitulo").textContent = "Novo parceiro";
+}
+function editar(id) {
+  const p = todos().find(x => x.id === id); if (!p) return;
+  limpar(); editando = id;
+  const f = $("#crm").elements;
+  for (const k of ["nome", "categoria", "tag", "plano", "status", "vencimento", "chamada", "desc", "site", "endereco"]) f[k].value = p[k] || "";
+  f.whatsapp.value = (p.whatsapp || []).join("\n");
+  f.instagram.value = (p.instagram || []).join("\n");
+  f.preencher.checked = !!p.preencher;
+  $("#crmTitulo").textContent = "Editando: " + p.nome;
+  window.scrollTo({top: $("#crm").getBoundingClientRect().top + scrollY - 20, behavior: "smooth"});
+}
+function gerarCRM(msg) {
+  const limpo = parceiros.map(({_base, _json, ...p}) => p);
+  $("#resultadoC").value = JSON.stringify(limpo, null, 2) + "\n";
+  $("#baixarFotoC").classList.toggle("hide", !fotoP);
+  $("#baixarFotoC").textContent = fotoP ? "Baixar imagem pronta (" + nomeFotoP + ")" : "";
+  $("#acoesC").classList.remove("hide");
+  $("#statusC").textContent = msg;
+  listar();
+}
+$("#plist").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.ed) editar(b.dataset.ed);
+  if (b.dataset.rm && confirm("Remover este registro do parceiros.json?")) {
+    parceiros = parceiros.filter(p => p.id !== b.dataset.rm); fotoP = null;
+    gerarCRM("Registro removido. Baixe o novo parceiros.json e envie para o repositório.");
+  }
+});
+$("#novoP").onclick = limpar;
+$("#crm").addEventListener("submit", e => {
+  e.preventDefault();
+  const st = $("#statusC");
+  if (!crmOk) { st.textContent = "Não consegui carregar parceiros.json. Recarregue a página antes de salvar."; return; }
+  const f = e.currentTarget.elements;
+  const p = {};
+  for (const k of ["nome", "categoria", "tag", "plano", "status", "vencimento", "chamada", "desc", "site", "endereco"]) p[k] = f[k].value.trim();
+  if (!p.nome) { st.textContent = "Informe o nome da empresa."; return; }
+  if (p.site && !/^https:\/\//.test(p.site)) { st.textContent = "O site precisa começar com https://"; return; }
+  p.whatsapp = f.whatsapp.value.split("\n").map(s => s.trim()).filter(Boolean);
+  p.instagram = f.instagram.value.split("\n").map(s => s.trim().replace(/^@/, "")).filter(Boolean);
+  p.preencher = f.preencher.checked;
+  let id = editando;
+  if (!id) {
+    const base = slug(p.nome) || "parceiro"; id = base; let i = 2;
+    while (todos().some(x => x.id === id)) id = base + "-" + i++;
+  }
+  const antigo = parceiros.find(x => x.id === id) || {};
+  p.imagem = antigo.imagem || "";
+  nomeFotoP = "";
+  if (fotoP) { nomeFotoP = "parceiro-" + id + "-" + hoje().replace(/-/g, "") + ".jpg"; p.imagem = "midia/" + nomeFotoP; }
+  if (!p.imagem && !ANUNCIANTES_BASE[id] && (p.plano === "A" || p.plano === "C")) { st.textContent = "Os planos A e C precisam de uma imagem."; return; }
+  p.atualizadoEm = hoje();
+  const reg = {id, ...p};
+  parceiros = parceiros.some(x => x.id === id) ? parceiros.map(x => x.id === id ? reg : x) : [...parceiros, reg];
+  editando = id;
+  $("#crmTitulo").textContent = "Editando: " + p.nome;
+  gerarCRM(fotoP ? "Salvo. Envie a imagem para a pasta midia e o parceiros.json para a raiz do repositório." : "Salvo. Envie o parceiros.json para a raiz do repositório.");
+});
+$("#baixarFotoC").onclick = () => fotoP && baixar(nomeFotoP, fotoP.blob);
+$("#baixarJsonC").onclick = () => $("#resultadoC").value && baixar("parceiros.json", $("#resultadoC").value);
+$("#copiarC").onclick = () => copiar($("#resultadoC"), $("#statusC"));
+
+fetch("parceiros.json", {cache: "no-store"})
+  .then(r => { if (!r.ok) throw Error(); return r.json(); })
+  .then(d => { if (!Array.isArray(d)) throw Error(); parceiros = d; crmOk = true; listar(); })
+  .catch(() => { $("#statusC").textContent = "Não consegui carregar parceiros.json. Confira se o arquivo está na raiz do repositório."; listar(); });
+</script>
+</body>
+</html>
+
