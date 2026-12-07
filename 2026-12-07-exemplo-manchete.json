@@ -1,0 +1,12 @@
+{
+  "posicao": "manchete",
+  "titulo": "Exemplo de manchete: substitua pelo destaque do dia no painel",
+  "resumo": "Este é um conteúdo de exemplo para conferir o layout. Apague-o pelo painel em /admin depois de publicar a primeira manchete real.",
+  "editoria": "Comunidade",
+  "data": "2026-12-07T14:30:00-03:00",
+  "autor": "Redação",
+  "imagem": "",
+  "alt": "Espaço reservado para a foto da manchete",
+  "legenda": "",
+  "corpo": "Este texto existe só para testar a página da matéria. Ele mostra o tamanho da letra, o espaço entre as linhas e como os parágrafos se comportam.\n\n## Um subtítulo de exemplo\n\nNo painel, o campo Texto da matéria aceita negrito, itálico, links, subtítulos, citações, listas e fotos no meio do texto. Quando a matéria real estiver publicada, apague este exemplo na coleção Manchete Principal da Capa."
+}

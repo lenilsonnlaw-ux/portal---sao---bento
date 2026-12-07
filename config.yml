@@ -1,0 +1,332 @@
+# ==================================================================
+# Painel do Portal de São Bento (Decap CMS) — portalsaobento.com.br/admin
+# ANTES DE USAR: troque SEU-USUARIO pelo seu usuário do GitHub (linha "repo").
+# ==================================================================
+backend:
+  name: github
+  repo: SEU-USUARIO/portal---sao---bento
+  branch: main
+  base_url: https://portalsaobento.com.br   # domínio principal do site na Vercel
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Painel: cria {{collection}} {{slug}}"
+    update: "Painel: atualiza {{collection}} {{slug}}"
+    delete: "Painel: remove {{collection}} {{slug}}"
+    uploadMedia: "Painel: envia foto {{path}}"
+    deleteMedia: "Painel: remove foto {{path}}"
+
+locale: pt
+site_url: https://portalsaobento.com.br
+display_url: https://portalsaobento.com.br
+
+# Todas as fotos enviadas pelo painel vão para /assets/uploads
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+
+  # ----------------------------------------------------------------
+  # 1. MANCHETE PRINCIPAL DA CAPA
+  # ----------------------------------------------------------------
+  - name: manchete
+    label: "1 · Manchete Principal da Capa"
+    label_singular: "Manchete"
+    description: "Bloco grande no topo da capa, à esquerda. O site mostra só a manchete mais recente; quando você publica uma nova, a anterior desce sozinha para Últimas Notícias."
+    folder: content/noticias
+    filter: { field: posicao, value: manchete }
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: titulo
+    summary: "{{titulo}} · {{data | date('DD/MM/YYYY HH:mm')}}"
+    sortable_fields: [data, titulo]
+    preview_path: "portal.html?n={{slug}}"
+    fields:
+      - label: "Posição no portal"
+        name: posicao
+        widget: select
+        default: manchete
+        options:
+          - { label: "Manchete Principal da Capa (topo, à esquerda)", value: manchete }
+          - { label: "Mosaico Lateral (topo, à direita)", value: mosaico }
+          - { label: "Últimas Notícias (grade abaixo do topo)", value: ultimas }
+        hint: "Escolhe em qual bloco da capa a matéria aparece. Se trocar, ela sai desta lista e passa para a coleção do novo bloco."
+      - label: "Título da manchete"
+        name: titulo
+        widget: string
+        pattern: ['^.{20,90}$', "Use entre 20 e 90 caracteres. Mais que isso ocupa mais de 3 linhas na manchete."]
+        hint: "Aparece em letras grandes no topo da capa e como título da página da matéria. Ideal: 50 a 80 caracteres. A prévia ao lado mostra a contagem."
+      - label: "Resumo (linha fina)"
+        name: resumo
+        widget: text
+        pattern: ['^[\s\S]{60,160}$', "Use entre 60 e 160 caracteres. O card da manchete mostra no máximo 3 linhas."]
+        hint: "Aparece em cinza logo abaixo do título da manchete, e no topo da página da matéria. Ideal: 100 a 150 caracteres, uma ou duas frases."
+      - &editoria
+        label: "Editoria"
+        name: editoria
+        widget: select
+        default: Comunidade
+        options: [Comunidade, Turismo, Entrevistas, Gastronomia, Agenda, Empregos]
+        hint: "Aparece em azul, em letras maiúsculas, ao lado da data, no card da capa e na página da matéria."
+      - &data
+        label: "Data e hora da publicação"
+        name: data
+        widget: datetime
+        date_format: "DD/MM/YYYY"
+        time_format: "HH:mm"
+        picker_utc: false
+        hint: "Preenchida sozinha com o momento em que você abre o formulário. Aparece no card da capa e no topo da página (ex.: 7 de dezembro de 2026 · 14h30). Também define a ordem: a mais recente aparece primeiro."
+      - &autor
+        label: "Autor"
+        name: autor
+        widget: string
+        pattern: ['^.{3,60}$', "Use entre 3 e 60 caracteres."]
+        hint: "Aparece como “Por Nome” só na página da matéria, abaixo do resumo."
+      - label: "Foto da manchete"
+        name: imagem
+        widget: image
+        choose_url: false
+        hint: "Formato 16:9, envie 1200 × 675 px, em JPG de até 400 KB. Aparece grande no topo da capa e no alto da página da matéria. A foto é cortada automaticamente pelo centro em 16:9; confira o enquadramento na prévia ao lado antes de publicar."
+      - &alt
+        label: "Descrição da foto (acessibilidade)"
+        name: alt
+        widget: string
+        pattern: ['^.{10,140}$', "Use entre 10 e 140 caracteres."]
+        hint: "Não aparece na tela. É lida por leitores de tela e pelo Google. Descreva o que se vê, ex.: “Fachada da igreja matriz ao entardecer”."
+      - &legenda
+        label: "Legenda / crédito da foto"
+        name: legenda
+        widget: string
+        required: false
+        pattern: ['^.{0,120}$', "Até 120 caracteres."]
+        hint: "Opcional. Aparece em letras pequenas logo abaixo da foto, só na página da matéria. Ex.: “Foto: Maria Souza”."
+      - &corpo
+        label: "Texto da matéria"
+        name: corpo
+        widget: markdown
+        modes: [rich_text, raw]
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        pattern: ['^[\s\S]{300,15000}$', "O texto precisa ter entre 300 e 15.000 caracteres."]
+        hint: "Aparece só na página da matéria (portal.html). Ideal: 1.500 a 6.000 caracteres. Parágrafos de até 5 linhas; use “Título 2” a cada 3 ou 4 parágrafos. Fotos no meio do texto ocupam a largura da coluna."
+
+  # ----------------------------------------------------------------
+  # 2. MOSAICO LATERAL
+  # ----------------------------------------------------------------
+  - name: mosaico
+    label: "2 · Mosaico Lateral"
+    label_singular: "Matéria do mosaico"
+    description: "Grade de 4 cards pequenos (2 × 2) ao lado da manchete, no topo da capa. Mostra as 4 mais recentes; as mais antigas descem sozinhas para Últimas Notícias."
+    folder: content/noticias
+    filter: { field: posicao, value: mosaico }
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: titulo
+    summary: "{{titulo}} · {{data | date('DD/MM/YYYY HH:mm')}}"
+    sortable_fields: [data, titulo]
+    preview_path: "portal.html?n={{slug}}"
+    fields:
+      - label: "Posição no portal"
+        name: posicao
+        widget: select
+        default: mosaico
+        options:
+          - { label: "Manchete Principal da Capa (topo, à esquerda)", value: manchete }
+          - { label: "Mosaico Lateral (topo, à direita)", value: mosaico }
+          - { label: "Últimas Notícias (grade abaixo do topo)", value: ultimas }
+        hint: "Escolhe em qual bloco da capa a matéria aparece. Se trocar, ela sai desta lista e passa para a coleção do novo bloco."
+      - label: "Título curto"
+        name: titulo
+        widget: string
+        pattern: ['^.{20,70}$', "Use entre 20 e 70 caracteres. O card do mosaico é estreito e corta na 3ª linha."]
+        hint: "É o único texto do card no mosaico (não há resumo). Ideal: 40 a 60 caracteres."
+      - label: "Resumo (linha fina)"
+        name: resumo
+        widget: text
+        pattern: ['^[\s\S]{60,140}$', "Use entre 60 e 140 caracteres."]
+        hint: "Não aparece no mosaico. Aparece no topo da página da matéria e no card de Últimas Notícias quando a matéria descer para lá."
+      - *editoria
+      - *data
+      - *autor
+      - label: "Foto do mosaico"
+        name: imagem
+        widget: image
+        choose_url: false
+        hint: "Formato 4:3, envie 800 × 600 px, em JPG de até 250 KB. Aparece como miniatura no mosaico do topo da capa. Na página da matéria a mesma foto é cortada em 16:9, então mantenha o assunto no centro."
+      - *alt
+      - *legenda
+      - *corpo
+
+  # ----------------------------------------------------------------
+  # 3. ÚLTIMAS NOTÍCIAS
+  # ----------------------------------------------------------------
+  - name: ultimas
+    label: "3 · Últimas Notícias"
+    label_singular: "Notícia"
+    description: "Grade de cards (3 por linha no computador) logo abaixo do topo da capa. Recebe também, automaticamente, as manchetes e matérias do mosaico mais antigas."
+    folder: content/noticias
+    filter: { field: posicao, value: ultimas }
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: titulo
+    summary: "{{titulo}} · {{data | date('DD/MM/YYYY HH:mm')}}"
+    sortable_fields: [data, titulo]
+    preview_path: "portal.html?n={{slug}}"
+    fields:
+      - label: "Posição no portal"
+        name: posicao
+        widget: select
+        default: ultimas
+        options:
+          - { label: "Manchete Principal da Capa (topo, à esquerda)", value: manchete }
+          - { label: "Mosaico Lateral (topo, à direita)", value: mosaico }
+          - { label: "Últimas Notícias (grade abaixo do topo)", value: ultimas }
+        hint: "Escolhe em qual bloco da capa a matéria aparece. Se trocar, ela sai desta lista e passa para a coleção do novo bloco."
+      - label: "Título"
+        name: titulo
+        widget: string
+        pattern: ['^.{20,80}$', "Use entre 20 e 80 caracteres. O card corta na 3ª linha."]
+        hint: "Aparece em negrito no card da grade e como título da página da matéria. Ideal: 45 a 70 caracteres."
+      - label: "Resumo (linha fina)"
+        name: resumo
+        widget: text
+        pattern: ['^[\s\S]{60,140}$', "Use entre 60 e 140 caracteres. O card mostra no máximo 3 linhas."]
+        hint: "Aparece em cinza abaixo do título no card, e no topo da página da matéria. Ideal: 90 a 130 caracteres."
+      - *editoria
+      - *data
+      - *autor
+      - label: "Foto do card"
+        name: imagem
+        widget: image
+        choose_url: false
+        hint: "Formato 3:2, envie 900 × 600 px, em JPG de até 300 KB. Aparece no topo de cada card da grade. Na página da matéria a mesma foto é cortada em 16:9, então mantenha o assunto no centro."
+      - *alt
+      - *legenda
+      - *corpo
+
+  # ----------------------------------------------------------------
+  # 4. DESCUBRA SÃO BENTO
+  # ----------------------------------------------------------------
+  - name: descubra
+    label: "4 · Descubra São Bento"
+    label_singular: "Lugar / roteiro"
+    description: "Faixa azul-clara no meio da capa, com cards verticais de pontos turísticos, roteiros e atrativos. Clicar no card abre a página completa."
+    folder: content/descubra
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{slug}}"
+    identifier_field: titulo
+    summary: "{{titulo}} · {{data | date('DD/MM/YYYY')}}"
+    sortable_fields: [data, titulo]
+    preview_path: "portal.html?d={{slug}}"
+    fields:
+      - label: "Nome do lugar ou roteiro"
+        name: titulo
+        widget: string
+        pattern: ['^.{10,50}$', "Use entre 10 e 50 caracteres. O texto fica sobre a foto e corta na 2ª linha."]
+        hint: "Aparece em branco sobre a parte de baixo da foto vertical, na faixa Descubra São Bento, e como título da página. Ideal: 15 a 35 caracteres."
+      - label: "Chamada"
+        name: resumo
+        widget: text
+        pattern: ['^[\s\S]{40,110}$', "Use entre 40 e 110 caracteres. Sobre a foto cabem só 2 linhas."]
+        hint: "Aparece abaixo do nome, sobre a foto, e no topo da página. Uma frase curta, ex.: “Trilha de 3 km com vista para o vale”."
+      - *data
+      - label: "Foto vertical"
+        name: imagem
+        widget: image
+        choose_url: false
+        hint: "Formato 3:4 em pé, envie 900 × 1200 px, em JPG de até 400 KB. O terço de baixo fica escurecido para o texto aparecer; deixe o ponto principal no centro ou no alto. Na página completa a foto é cortada em 16:9."
+      - *alt
+      - *legenda
+      - label: "Texto completo"
+        name: corpo
+        widget: markdown
+        modes: [rich_text, raw]
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        pattern: ['^[\s\S]{200,15000}$', "O texto precisa ter entre 200 e 15.000 caracteres."]
+        hint: "Aparece só na página completa. Inclua como chegar, horários e dicas. Ideal: 800 a 4.000 caracteres."
+
+  # ----------------------------------------------------------------
+  # 5. VITRINE COMERCIAL / ANUNCIANTES
+  # ----------------------------------------------------------------
+  - name: anunciantes
+    label: "5 · Vitrine Comercial / Anunciantes"
+    label_singular: "Anunciante"
+    description: "Grade de cartões quadrados no fim da capa, antes do rodapé. Só aparecem anunciantes ativos, na ordem que você definir."
+    folder: content/anunciantes
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{slug}}"
+    identifier_field: nome
+    summary: "{{ordem}}. {{nome}} · {{segmento}} · {{ativo | ternary('ativo', 'desativado')}}"
+    sortable_fields: [ordem, nome, data]
+    fields:
+      - label: "Ativo na vitrine"
+        name: ativo
+        widget: boolean
+        default: true
+        hint: "Desligue para tirar o anunciante do site sem apagar (ex.: contrato vencido). Religue quando renovar."
+      - label: "Ordem na vitrine"
+        name: ordem
+        widget: number
+        value_type: int
+        min: 1
+        default: 10
+        hint: "Posição na grade: 1 aparece primeiro (à esquerda, na primeira linha). Números iguais seguem a data de entrada."
+      - label: "Nome do anunciante"
+        name: nome
+        widget: string
+        pattern: ['^.{2,40}$', "Use entre 2 e 40 caracteres."]
+        hint: "Aparece em negrito logo abaixo da foto, no cartão da Vitrine Comercial."
+      - label: "Segmento"
+        name: segmento
+        widget: string
+        pattern: ['^.{3,30}$', "Use entre 3 e 30 caracteres."]
+        hint: "Aparece em azul, em maiúsculas, abaixo do nome. Ex.: Restaurante, Pousada, Farmácia."
+      - label: "Logo ou foto do anunciante"
+        name: logo
+        widget: image
+        choose_url: false
+        hint: "Formato 1:1 (quadrado), envie 800 × 800 px, em JPG ou PNG de até 200 KB. Aparece no topo do cartão da vitrine. Logos com fundo branco ficam melhor com margem de pelo menos 80 px em volta."
+      - label: "Descrição curta"
+        name: descricao
+        widget: text
+        pattern: ['^[\s\S]{20,90}$', "Use entre 20 e 90 caracteres. O cartão mostra só 2 linhas."]
+        hint: "Aparece em cinza abaixo do segmento. Ex.: “Comida caseira, almoço de segunda a sábado”."
+      - label: "WhatsApp (só números, com DDD)"
+        name: whatsapp
+        widget: string
+        required: false
+        pattern: ['^$|^[0-9]{10,11}$', "Digite só números com DDD, ex.: 83999998888."]
+        hint: "Opcional. Cria o botão azul “WhatsApp” no cartão."
+      - label: "Site ou Instagram"
+        name: site
+        widget: string
+        required: false
+        pattern: ['^$|^https://.+', "Comece com https://"]
+        hint: "Opcional. Cria o botão “Site” no cartão. Ex.: https://instagram.com/nomedaloja"
+      - label: "Data de entrada na vitrine"
+        name: data
+        widget: datetime
+        date_format: "DD/MM/YYYY"
+        time_format: "HH:mm"
+        picker_utc: false
+        hint: "Preenchida sozinha. Serve para controle de contrato e para desempatar a ordem; não aparece no cartão."

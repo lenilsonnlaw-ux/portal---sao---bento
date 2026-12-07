@@ -1,0 +1,10 @@
+{
+  "name": "portal-sao-bento",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/gerar-indice.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

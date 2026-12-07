@@ -1,0 +1,12 @@
+{
+  "posicao": "ultimas",
+  "titulo": "Exemplo de notícia na grade de Últimas Notícias",
+  "resumo": "Conteúdo de exemplo para conferir o card com foto 3:2, título e resumo de até três linhas. Apague pelo painel.",
+  "editoria": "Agenda",
+  "data": "2026-12-04T09:00:00-03:00",
+  "autor": "Redação",
+  "imagem": "",
+  "alt": "Espaço reservado para a foto da notícia",
+  "legenda": "",
+  "corpo": "Este texto existe só para testar a página da matéria aberta a partir de Últimas Notícias. Quando uma nova manchete ou novas matérias do mosaico forem publicadas, as anteriores também passam a aparecer nesta grade, sempre da mais nova para a mais antiga. Apague este exemplo pelo painel."
+}

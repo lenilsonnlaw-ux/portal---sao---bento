@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/gerar-indice.js",
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/area-da-equipe.html", "destination": "/admin/", "permanent": true },
+    { "source": "/admin", "destination": "/admin/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/content/indice.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}
