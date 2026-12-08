@@ -329,4 +329,4 @@ collections:
         date_format: "DD/MM/YYYY"
         time_format: "HH:mm"
         picker_utc: false
-        hint: "Preenchida
+        hint: "Preenchida"
