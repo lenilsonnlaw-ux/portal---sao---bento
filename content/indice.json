@@ -1,0 +1,83 @@
+{
+  "geradoEm": "2026-12-07T10:30:20.082Z",
+  "noticias": [
+    {
+      "posicao": "manchete",
+      "titulo": "Exemplo de manchete: substitua pelo destaque do dia no painel",
+      "resumo": "Este é um conteúdo de exemplo para conferir o layout. Apague-o pelo painel em /admin depois de publicar a primeira manchete real.",
+      "editoria": "Comunidade",
+      "data": "2026-12-07T14:30:00-03:00",
+      "autor": "Redação",
+      "imagem": "",
+      "alt": "Espaço reservado para a foto da manchete",
+      "legenda": "",
+      "corpo": "Este texto existe só para testar a página da matéria. Ele mostra o tamanho da letra, o espaço entre as linhas e como os parágrafos se comportam.\n\n## Um subtítulo de exemplo\n\nNo painel, o campo Texto da matéria aceita negrito, itálico, links, subtítulos, citações, listas e fotos no meio do texto. Quando a matéria real estiver publicada, apague este exemplo na coleção Manchete Principal da Capa.",
+      "slug": "2026-12-07-exemplo-manchete"
+    },
+    {
+      "posicao": "mosaico",
+      "titulo": "Exemplo do mosaico lateral com título curto",
+      "resumo": "Conteúdo de exemplo para conferir o card pequeno do Mosaico Lateral. Apague pelo painel.",
+      "editoria": "Turismo",
+      "data": "2026-12-06T10:00:00-03:00",
+      "autor": "Redação",
+      "imagem": "",
+      "alt": "Espaço reservado para a foto do mosaico",
+      "legenda": "",
+      "corpo": "Este texto existe só para testar a página da matéria aberta a partir do Mosaico Lateral. O mosaico mostra apenas foto, editoria, data e título; o resumo e o texto completo aparecem aqui. Apague este exemplo na coleção Mosaico Lateral do painel.",
+      "slug": "2026-12-06-exemplo-mosaico-1"
+    },
+    {
+      "posicao": "mosaico",
+      "titulo": "Segundo exemplo do mosaico para testar a grade",
+      "resumo": "Conteúdo de exemplo para conferir a grade 2 por 2 do Mosaico Lateral. Apague pelo painel.",
+      "editoria": "Gastronomia",
+      "data": "2026-12-05T18:15:00-03:00",
+      "autor": "Redação",
+      "imagem": "",
+      "alt": "Espaço reservado para a foto do mosaico",
+      "legenda": "",
+      "corpo": "Este texto existe só para testar a página da matéria aberta a partir do Mosaico Lateral. O mosaico mostra apenas foto, editoria, data e título; o resumo e o texto completo aparecem aqui. Apague este exemplo na coleção Mosaico Lateral do painel.",
+      "slug": "2026-12-05-exemplo-mosaico-2"
+    },
+    {
+      "posicao": "ultimas",
+      "titulo": "Exemplo de notícia na grade de Últimas Notícias",
+      "resumo": "Conteúdo de exemplo para conferir o card com foto 3:2, título e resumo de até três linhas. Apague pelo painel.",
+      "editoria": "Agenda",
+      "data": "2026-12-04T09:00:00-03:00",
+      "autor": "Redação",
+      "imagem": "",
+      "alt": "Espaço reservado para a foto da notícia",
+      "legenda": "",
+      "corpo": "Este texto existe só para testar a página da matéria aberta a partir de Últimas Notícias. Quando uma nova manchete ou novas matérias do mosaico forem publicadas, as anteriores também passam a aparecer nesta grade, sempre da mais nova para a mais antiga. Apague este exemplo pelo painel.",
+      "slug": "2026-12-04-exemplo-ultimas"
+    }
+  ],
+  "descubra": [
+    {
+      "titulo": "Exemplo: Mirante da cidade",
+      "resumo": "Card vertical de exemplo da faixa Descubra São Bento. Apague pelo painel.",
+      "data": "2026-12-03T08:00:00-03:00",
+      "imagem": "",
+      "alt": "Espaço reservado para a foto vertical",
+      "legenda": "",
+      "corpo": "Este texto existe só para testar a página completa de um lugar ou roteiro da faixa Descubra São Bento. Inclua como chegar, horários e dicas para o visitante. Apague este exemplo pelo painel.",
+      "slug": "exemplo-mirante"
+    }
+  ],
+  "anunciantes": [
+    {
+      "ativo": true,
+      "ordem": 1,
+      "nome": "Exemplo de anunciante",
+      "segmento": "Restaurante",
+      "logo": "",
+      "descricao": "Cartão de exemplo da Vitrine Comercial. Apague pelo painel.",
+      "whatsapp": "",
+      "site": "",
+      "data": "2026-12-01T12:00:00-03:00",
+      "slug": "exemplo-anunciante"
+    }
+  ]
+}
