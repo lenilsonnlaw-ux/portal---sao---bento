@@ -1,6 +1,4 @@
-
 const https = require("https");
-
 function postJson(hostname, path, data) {
   return new Promise((resolve, reject) => {
     const body = JSON.stringify(data);
