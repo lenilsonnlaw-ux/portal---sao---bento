@@ -1,4 +1,4 @@
-javascript
+
 const https = require("https");
 
 function postJson(hostname, path, data) {
