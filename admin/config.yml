@@ -4,7 +4,7 @@
 # ==================================================================
 backend:
   name: github
-  repo: lenilsonn-ux/portal---sao---bento
+  repo: lenilsonnlaw-ux/portal---sao---bento
   branch: main
   base_url: https://www.portalsaobento.com.br   # domínio principal do site na Vercel
   auth_endpoint: api/auth
