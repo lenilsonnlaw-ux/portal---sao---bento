@@ -1,4 +1,5 @@
 const https = require("https");
+
 function postJson(hostname, path, data) {
   return new Promise((resolve, reject) => {
     const body = JSON.stringify(data);
@@ -31,8 +32,10 @@ module.exports = async (req, res) => {
     const code = url.searchParams.get("code");
     let msg = "";
     let userObj = null;
+    let erroTexto = "";
 
     if (!code) {
+      erroTexto = "Código ausente na URL.";
       msg = 'authorization:github:error:{"message":"Codigo ausente"}';
     } else {
       const d = await postJson("github.com", "/login/oauth/access_token", {
@@ -46,21 +49,28 @@ module.exports = async (req, res) => {
           token: d.access_token,
           backendName: "github",
           login: "lenilsonnlaw-ux",
-          name: "Lenilson"
+          name: "Lenilson",
+          useOpenAuthoring: false
         };
       } else {
-        msg = "authorization:github:error:" + JSON.stringify({ message: (d && (d.error_description || d.error)) || "Erro no GitHub" });
+        erroTexto = (d && (d.error_description || d.error)) || "Resposta vazia do GitHub";
+        msg = "authorization:github:error:" + JSON.stringify({ message: erroTexto });
       }
     }
 
     const safeMsg = JSON.stringify(msg).replace(/</g, "\\u003c");
     const safeUser = JSON.stringify(userObj).replace(/</g, "\\u003c");
+    const safeErro = JSON.stringify(erroTexto).replace(/</g, "\\u003c");
 
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.end(`<!doctype html><html><body><p>Entrando...</p><script>
+    res.end(`<!doctype html><html><body style="font-family:sans-serif;padding:24px"><p id="st">Entrando...</p><script>
 (function(){
-  var msg = ${safeMsg}, userObj = ${safeUser};
+  var msg = ${safeMsg}, userObj = ${safeUser}, erro = ${safeErro};
+  if (erro) {
+    document.getElementById("st").textContent = "Aviso do GitHub: " + erro;
+    return;
+  }
   if (userObj) {
     var s = JSON.stringify(userObj);
     localStorage.setItem("decap-cms-user", s);
