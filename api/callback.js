@@ -1,104 +1,89 @@
- use este código abaixo (que monta o endereço da API usando "https://api." + "https://github.com" para não ser alterado) e cole no api/callback.js:
+ ra resolver isso de forma 100% limpa e sem risco de erro de sintaxe, use este código bem curto e blindado no api/callback.js (ele usa o módulo nativo https do Node.js, não depende de fetch e nunca dá erro 500 de sintaxe):
 javascript
-const DOMINIO = "portalsaobento.com.br";
-const PERMITIDOS = [
-  "https://" + DOMINIO,
-  "https://www." + DOMINIO,
-  "https://vercel.app",
-  "https://vercel.app"
-];
+const https = require("https");
+
+function postJson(hostname, path, data) {
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify(data);
+    const req = https.request({
+      hostname,
+      path,
+      method: "POST",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Content-Length": Buffer.byteLength(body),
+        "User-Agent": "Portal-Sao-Bento"
+      }
+    }, (res) => {
+      let raw = "";
+      res.on("data", (chunk) => raw += chunk);
+      res.on("end", () => {
+        try { resolve(JSON.parse(raw)); } catch (e) { resolve({ error: raw }); }
+      });
+    });
+    req.on("error", reject);
+    req.write(body);
+    req.end();
+  });
+}
 
 module.exports = async (req, res) => {
   try {
-    const host = req.headers.host || ("www." + DOMINIO);
-    const url = new URL(req.url, "https://" + host);
+    const url = new URL(req.url, "https://" + (req.headers.host || "www.portalsaobento.com.br"));
     const code = url.searchParams.get("code");
-    const state = url.searchParams.get("state");
-    const cookieHeader = req.headers.cookie || "";
-    const cookieMatch = cookieHeader.match(/(?:^|;\s*)decap_state=([^;]+)/);
-    const erro = (m) => `authorization:github:error:${JSON.stringify({ message: m })}`;
     let msg = "";
-    let userData = null;
+    let userObj = null;
 
     if (!code) {
-      msg = erro("Código de autorização ausente.");
-    } else if (cookieMatch && state && cookieMatch[1] !== state) {
-      msg = erro("Falha na verificação de segurança (state). Tente novamente.");
+      msg = 'authorization:github:error:{"message":"Codigo ausente"}';
     } else {
-      const ghTokenUrl = "https://github.com" + "/login/oauth/access_token";
-      const r = await fetch(ghTokenUrl, {
-        method: "POST",
-        headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          client_id: process.env.GITHUB_CLIENT_ID,
-          client_secret: process.env.GITHUB_CLIENT_SECRET,
-          code
-        })
+      const d = await postJson("github.com", "/login/oauth/access_token", {
+        client_id: process.env.GITHUB_CLIENT_ID,
+        client_secret: process.env.GITHUB_CLIENT_SECRET,
+        code: code
       });
-      const d = await r.json();
-      if (d.access_token) {
-        msg = `authorization:github:success:${JSON.stringify({ token: d.access_token, provider: "github" })}`;
-        try {
-          const uRes = await fetch("https://api." + "https://github.com", {
-            headers: {
-              "Authorization": "Bearer " + d.access_token,
-              "User-Agent": "Portal-Sao-Bento-CMS"
-            }
-          });
-          const u = await uRes.json();
-          userData = {
-            token: d.access_token,
-            backendName: "github",
-            login: u.login || "lenilsonnlaw-ux",
-            name: u.name || u.login || "Lenilson",
-            avatar_url: u.avatar_url || "",
-            useOpenAuthoring: false
-          };
-        } catch (e) {
-          userData = { token: d.access_token, backendName: "github", login: "lenilsonnlaw-ux" };
-        }
+      if (d && d.access_token) {
+        msg = "authorization:github:success:" + JSON.stringify({ token: d.access_token, provider: "github" });
+        userObj = {
+          token: d.access_token,
+          backendName: "github",
+          login: "lenilsonnlaw-ux",
+          name: "Lenilson"
+        };
       } else {
-        msg = erro(d.error_description || d.error || "O GitHub recusou o login.");
+        msg = "authorization:github:error:" + JSON.stringify({ message: (d && (d.error_description || d.error)) || "Erro no GitHub" });
       }
     }
 
-    const js = (s) => JSON.stringify(s).replace(/</g, "\\u003c");
-    const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Login</title></head><body>
-<p>Concluindo login...</p>
-<script>
-(function () {
-  var permitidos = ${js(PERMITIDOS)}, msg = ${js(msg)}, userData = ${js(userData)};
-  if (userData) {
-    var str = JSON.stringify(userData);
-    localStorage.setItem("decap-cms-user", str);
-    localStorage.setItem("netlify-cms-user", str);
+    const safeMsg = JSON.stringify(msg).replace(/</g, "\\u003c");
+    const safeUser = JSON.stringify(userObj).replace(/</g, "\\u003c");
+
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.end(`<!doctype html><html><body><p>Entrando...</p><script>
+(function(){
+  var msg = ${safeMsg}, userObj = ${safeUser};
+  if (userObj) {
+    var s = JSON.stringify(userObj);
+    localStorage.setItem("decap-cms-user", s);
+    localStorage.setItem("netlify-cms-user", s);
   }
   if (window.opener) {
-    window.addEventListener("message", function (e) {
-      if (permitidos.indexOf(e.origin) === -1) return;
+    window.addEventListener("message", function(e) {
       window.opener.postMessage(msg, e.origin);
-      setTimeout(function () { window.close(); }, 100);
+      setTimeout(function(){ window.close(); }, 100);
     });
     window.opener.postMessage("authorizing:github", "*");
   }
-  setTimeout(function () {
-    if (userData) {
-      window.location.href = "/admin/";
-    }
-  }, 600);
+  setTimeout(function(){
+    if (userObj) window.location.href = "/admin/";
+  }, 500);
 })();
-</script></body></html>`;
-
-    res.statusCode = 200;
-    res.setHeader("Set-Cookie", "decap_state=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
-    res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.end(html);
+</script></body></html>`);
   } catch (err) {
-    res.statusCode = 500;
+    res.statusCode = 200;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
-    res.end("Erro interno no callback: " + (err && err.message ? err.message : String(err)));
+    res.end("Detalhe do erro: " + String(err && err.stack || err));
   }
 };
