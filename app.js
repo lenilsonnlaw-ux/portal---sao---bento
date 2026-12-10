@@ -26,7 +26,7 @@ const TOP_SLIDES_BASE = () => [
 ];
 // Banners da casa só aparecem enquanto o anunciante estiver ativo; parceiros do CRM com plano A entram no fim da rotação.
 const TOP_KEYS = ["carnes","central","mano","grand","marcos","ja","mercadinho","molinete"];
-const TOP_SLIDES = () => TOP_SLIDES_BASE().filter((_, i) => ANUNCIANTES[TOP_KEYS[i]])
+const TOP_SLIDES = () => TOP_SLIDES_BASE()
   .concat(Object.entries(ANUNCIANTES).filter(([k, x]) => x.plano === "A" && !TOP_KEYS.includes(k) && x.img).map(([k, x]) => imageBanner({img:x.img, name:x.nome, href:perfil(k)})));
 let LOWER = [];
 
