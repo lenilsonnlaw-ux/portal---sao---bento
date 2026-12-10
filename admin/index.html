@@ -1,13 +1,36 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Painel | Portal de São Bento</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Painel | Portal de São Bento</title>
+  <script>
+    (function () {
+      if (window.location.hostname === "portalsaobento.com.br") {
+        window.location.replace("https://portalsaobento.com.br" + window.location.hash);
+        return;
+      }
+      var h = window.location.hash || "";
+      var m = h.match(/access_token=([^&]+)/);
+      if (m && m[1]) {
+        var token = decodeURIComponent(m[1]);
+        var sessao = JSON.stringify({
+          token: token,
+          backendName: "github",
+          login: "lenilsonnlaw-ux",
+          name: "Lenilson",
+          useOpenAuthoring: false
+        });
+        localStorage.setItem("decap-cms-user", sessao);
+        localStorage.setItem("netlify-cms-user", sessao);
+        history.replaceState(null, "", "/admin/");
+      }
+    })();
+  </script>
 </head>
 <body>
-<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-<script src="/admin/preview.js"></script>
+  <script src="https://unpkg.com@^3.3.3/dist/decap-cms.js"></script>
+  <script src="/admin/preview.js"></script>
 </body>
 </html>
