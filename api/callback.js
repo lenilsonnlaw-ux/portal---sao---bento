@@ -17,7 +17,7 @@ function postJson(hostname, path, data) {
       let raw = "";
       res.on("data", (chunk) => raw += chunk);
       res.on("end", () => {
-        try { resolve(JSON.parse(raw)); } catch (e) { resolve({ error: raw }); }
+        try { resolve(JSON.parse(raw)); } catch (e) { resolve({ raw }); }
       });
     });
     req.on("error", reject);
@@ -28,12 +28,13 @@ function postJson(hostname, path, data) {
 
 module.exports = async (req, res) => {
   try {
-    const url = new URL(req.url, "https://" + (req.headers.host || "www.portalsaobento.com.br"));
+    const url = new URL(req.url, "https://" + (req.headers.host || "https://portalsaobento.com.br"));
     const code = url.searchParams.get("code");
 
     if (!code) {
       res.statusCode = 400;
-      res.end("Código ausente");
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+      res.end("Codigo ausente");
       return;
     }
 
@@ -57,15 +58,20 @@ module.exports = async (req, res) => {
 
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.end(`<!doctype html><html><body><p>Entrando no painel...</p><script>
+    res.end(`<!doctype html><html><body><p>Conectando ao painel...</p><script>
 (function(){
   var msg = ${safeMsg}, token = ${safeToken};
   if (window.opener) {
-    window.opener.postMessage(msg, "*");
-    setTimeout(function(){ window.close(); }, 300);
-  } else {
-    window.location.href = "/admin/#access_token=" + encodeURIComponent(token);
+    try {
+      window.opener.postMessage("authorizing:github", "*");
+      setTimeout(function(){
+        window.opener.postMessage(msg, "*");
+        setTimeout(function(){ window.close(); }, 600);
+      }, 250);
+      return;
+    } catch (e) {}
   }
+  window.location.href = "/admin/#access_token=" + encodeURIComponent(token);
 })();
 </script></body></html>`);
   } catch (err) {
