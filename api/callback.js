@@ -1,3 +1,5 @@
+ use este código abaixo (que monta o endereço da API usando "https://api." + "https://github.com" para não ser alterado) e cole no api/callback.js:
+javascript
 const DOMINIO = "portalsaobento.com.br";
 const PERMITIDOS = [
   "https://" + DOMINIO,
@@ -16,6 +18,7 @@ module.exports = async (req, res) => {
     const cookieMatch = cookieHeader.match(/(?:^|;\s*)decap_state=([^;]+)/);
     const erro = (m) => `authorization:github:error:${JSON.stringify({ message: m })}`;
     let msg = "";
+    let userData = null;
 
     if (!code) {
       msg = erro("Código de autorização ausente.");
@@ -36,9 +39,30 @@ module.exports = async (req, res) => {
         })
       });
       const d = await r.json();
-      msg = d.access_token
-        ? `authorization:github:success:${JSON.stringify({ token: d.access_token, provider: "github" })}`
-        : erro(d.error_description || d.error || "O GitHub recusou o login.");
+      if (d.access_token) {
+        msg = `authorization:github:success:${JSON.stringify({ token: d.access_token, provider: "github" })}`;
+        try {
+          const uRes = await fetch("https://api." + "https://github.com", {
+            headers: {
+              "Authorization": "Bearer " + d.access_token,
+              "User-Agent": "Portal-Sao-Bento-CMS"
+            }
+          });
+          const u = await uRes.json();
+          userData = {
+            token: d.access_token,
+            backendName: "github",
+            login: u.login || "lenilsonnlaw-ux",
+            name: u.name || u.login || "Lenilson",
+            avatar_url: u.avatar_url || "",
+            useOpenAuthoring: false
+          };
+        } catch (e) {
+          userData = { token: d.access_token, backendName: "github", login: "lenilsonnlaw-ux" };
+        }
+      } else {
+        msg = erro(d.error_description || d.error || "O GitHub recusou o login.");
+      }
     }
 
     const js = (s) => JSON.stringify(s).replace(/</g, "\\u003c");
@@ -46,7 +70,12 @@ module.exports = async (req, res) => {
 <p>Concluindo login...</p>
 <script>
 (function () {
-  var permitidos = ${js(PERMITIDOS)}, msg = ${js(msg)};
+  var permitidos = ${js(PERMITIDOS)}, msg = ${js(msg)}, userData = ${js(userData)};
+  if (userData) {
+    var str = JSON.stringify(userData);
+    localStorage.setItem("decap-cms-user", str);
+    localStorage.setItem("netlify-cms-user", str);
+  }
   if (window.opener) {
     window.addEventListener("message", function (e) {
       if (permitidos.indexOf(e.origin) === -1) return;
@@ -56,13 +85,10 @@ module.exports = async (req, res) => {
     window.opener.postMessage("authorizing:github", "*");
   }
   setTimeout(function () {
-    if (msg.indexOf(":success:") !== -1) {
-      var dados = JSON.parse(msg.split(":success:")[1]);
-      localStorage.setItem("decap-cms-user", JSON.stringify({ token: dados.token, backendName: "github" }));
-      localStorage.setItem("netlify-cms-user", JSON.stringify({ token: dados.token, backendName: "github" }));
+    if (userData) {
       window.location.href = "/admin/";
     }
-  }, 800);
+  }, 600);
 })();
 </script></body></html>`;
 
