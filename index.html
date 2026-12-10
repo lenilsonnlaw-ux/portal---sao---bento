@@ -99,8 +99,13 @@ a{color:inherit}
     </div>
   </nav>
 </header>
-
-<main id="inicio">
+<!-- Faixa Publicitária Topo (Plano A) -->
+<section aria-label="Publicidade" class="bg-white border-b border-sky-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+    <div id="vit-a" class="relative overflow-hidden rounded-xl border border-sky-100 bg-slate-50"></div>
+  </div>
+</section>
+  <main id="inicio">
 
 <!-- 3. Manchetes -->
 <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12">
@@ -309,6 +314,19 @@ function render(){
 function vitrine(){
   const lista=p=>Object.entries(ANUNCIANTES).filter(([,x])=>x.plano===p);
   const media=x=>`<div class="vit-media relative aspect-[3/2] bg-gelo overflow-hidden">${x.img?img(x.img,"Divulgação de "+x.nome,"w-full h-full "+(x.preencher?"object-cover":"object-contain")+(x.rot?" rot":"")):`<div class="w-full h-full grid place-items-center text-center p-2 font-serif font-bold text-marinho bg-gradient-to-br from-sky-50 to-sky-200">${esc(x.nome)}</div>`}</div>`;
+ const listaA = lista("A").filter(([, x]) => x && x.img);
+const boxA = $("#vit-a");
+if (boxA && listaA.length) {
+  let idxA = 0;
+  const showA = () => {
+    const [k, x] = listaA[idxA % listaA.length];
+    boxA.innerHTML = `<a href="portal.html#anunciante/${k}" class="block relative w-full aspect-[4/1] sm:aspect-[5/1] overflow-hidden"><img src="${x.img}" alt="${x.nome}" class="w-full h-full object-cover"><span class="absolute top-2 right-2 bg-black/60 text-white text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">Publicidade</span></a>`;
+  };
+  showA();
+  if (listaA.length > 1 && !window._rotA) {
+    window._rotA = setInterval(() => { idxA++; showA(); }, 6000);
+  }
+}
   $("#vit-b").innerHTML=lista("B").map(([k,x])=>`<a href="portal.html#anunciante/${k}" class="group flex flex-col bg-white border border-sky-100 rounded-2xl overflow-hidden hover:shadow-lg hover:shadow-sky-900/5 hover:border-sky-300 transition">${media(x)}<div class="p-5 sm:p-6 flex flex-col gap-1.5"><span class="text-[11px] font-bold tracking-[.14em] uppercase text-celeste">${esc(x.tag)}</span><strong class="font-serif text-[24px] sm:text-[28px] text-marinho leading-tight">${esc(x.nome)}</strong><span class="text-slate-600">${esc(x.chamada||"")}</span><span class="inline-flex items-center gap-1 text-celeste font-bold text-sm mt-2">Ver perfil <i data-lucide="arrow-right" class="w-4 h-4"></i></span></div></a>`).join("");
   $("#vit-d").innerHTML=lista("D").map(([k,x])=>`<a href="portal.html#anunciante/${k}" class="group flex flex-col bg-white border border-sky-100 rounded-xl overflow-hidden hover:border-sky-300 transition">${media(x)}<div class="p-3.5 flex flex-col gap-1"><span class="text-[10.5px] font-bold tracking-[.12em] uppercase text-celeste">${esc(x.tag)}</span><strong class="font-serif text-[17px] text-marinho leading-snug">${esc(x.nome)}</strong><span class="text-[13px] text-slate-500 line-clamp-2">${esc(x.chamada||"")}</span></div></a>`).join("");
   $("#vit-e").innerHTML=lista("E").map(([k,x])=>`<a href="portal.html#anunciante/${k}" class="group flex flex-col bg-white border border-sky-100 rounded-lg overflow-hidden hover:border-sky-300 transition">${media(x)}<div class="px-2.5 py-2"><span class="block text-[9.5px] font-bold tracking-[.08em] uppercase text-celeste truncate">${esc(x.tag)}</span><strong class="block text-[12.5px] font-bold text-marinho leading-tight truncate">${esc(x.nome)}</strong></div></a>`).join("");
