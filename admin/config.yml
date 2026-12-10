@@ -7,7 +7,7 @@ backend:
   name: github
   repo: lenilson-ux/portal---sao---bento
   branch: main
-  base_url: https://portalsaobento.com.br   # domínio principal do site na Vercel
+  base_url: https://www.portalsaobento.com.br   # domínio principal do site na Vercel
   auth_endpoint: api/auth
   commit_messages:
     create: "Painel: cria {{collection}} {{slug}}"
@@ -17,8 +17,8 @@ backend:
     deleteMedia: "Painel: remove foto {{path}}"
 
 locale: pt
-site_url: https://portalsaobento.com.br
-display_url: https://portalsaobento.com.br
+site_url: https://www.portalsaobento.com.br
+display_url: https://www.portalsaobento.com.br
 
 # Todas as fotos enviadas pelo painel vão para /assets/uploads
 media_folder: assets/uploads
