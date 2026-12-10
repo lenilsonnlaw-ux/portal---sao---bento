@@ -7,12 +7,8 @@
   <title>Painel | Portal de São Bento</title>
   <script>
     (function () {
-      if (window.location.hostname === "portalsaobento.com.br") {
-        window.location.replace("https://portalsaobento.com.br" + window.location.hash);
-        return;
-      }
-      var h = window.location.hash || "";
-      var m = h.match(/access_token=([^&]+)/);
+      var textoUrl = (window.location.hash || "") + "&" + (window.location.search || "");
+      var m = textoUrl.match(/(?:access_token|token)=([^&]+)/);
       if (m && m[1]) {
         var token = decodeURIComponent(m[1]);
         var sessao = JSON.stringify({
