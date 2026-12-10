@@ -1,4 +1,3 @@
- ra resolver isso de forma 100% limpa e sem risco de erro de sintaxe, use este código bem curto e blindado no api/callback.js (ele usa o módulo nativo https do Node.js, não depende de fetch e nunca dá erro 500 de sintaxe):
 javascript
 const https = require("https");
 
