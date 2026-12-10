@@ -47,14 +47,22 @@ module.exports = async (req, res) => {
 <script>
 (function () {
   var permitidos = ${js(PERMITIDOS)}, msg = ${js(msg)};
-  window.addEventListener("message", function (e) {
-    if (permitidos.indexOf(e.origin) === -1) return;
-    window.opener.postMessage(msg, e.origin);
-    setTimeout(function () { window.close(); }, 100);
-  });
   if (window.opener) {
+    window.addEventListener("message", function (e) {
+      if (permitidos.indexOf(e.origin) === -1) return;
+      window.opener.postMessage(msg, e.origin);
+      setTimeout(function () { window.close(); }, 100);
+    });
     window.opener.postMessage("authorizing:github", "*");
   }
+  setTimeout(function () {
+    if (msg.indexOf(":success:") !== -1) {
+      var dados = JSON.parse(msg.split(":success:")[1]);
+      localStorage.setItem("decap-cms-user", JSON.stringify({ token: dados.token, backendName: "github" }));
+      localStorage.setItem("netlify-cms-user", JSON.stringify({ token: dados.token, backendName: "github" }));
+      window.location.href = "/admin/";
+    }
+  }, 800);
 })();
 </script></body></html>`;
 
