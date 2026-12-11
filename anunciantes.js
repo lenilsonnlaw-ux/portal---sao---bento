@@ -20,43 +20,44 @@ const ANUNCIANTES = {
     busca: "pousada hotel hospedagem quartos reserva"
   },
   central: {
-    preencher: true, // imagem ocupa todo o espaço do card
-    nome: "Frigorífico Central da Carne", tag: "Frigorífico", categoria: "Comércio", plano: "B",
-    img: "central",
-    chamada: "Carnes bovinas, suínas e aves",
-    desc: "Carnes bovinas, suínas e aves. Org. Robson Malaquias.",
-    whatsapp: ["(82) 99309-6432"],
-    endereco: "Rod. AL 101 Norte, s/n • São Bento • Maragogi/AL",
-    busca: "frigorífico açougue carnes"
+    preencher: true,
+    nome: "Luz da Manhã Passeios", tag: "Passeios",
+    img: "assets/uploads/file_0000000085c4820ebcbe27fc3afd644a.png",
+    chamada: "Croas de São Bento • Maragogi",
+    desc: "Passeios marítimos e piscinas naturais nas Croas de São Bento.",
+    whatsapp: ["(82) 98894-5349"],
+    endereco: "São Bento • Maragogi/AL",
+    busca: "passeios barco croas sao bento maragogi"
   },
   mano: {
-    preencher: true, // imagem ocupa todo o espaço do card
-    nome: "Restaurante do Mano", tag: "Gastronomia", categoria: "Gastronomia", plano: "B",
-    img: "mano",
+    preencher: true,
+    nome: "Restaurante do Mano", tag: "Gastronomia",
+    img: "assets/uploads/file_00000000df44820eb332609e811c8946.png",
     chamada: "Frutos do mar • Desde 1970",
     whatsapp: ["(82) 99391-5683"],
     endereco: "São Bento • Maragogi/AL",
     busca: "restaurante frutos do mar peixe"
   },
   carnes: {
-    preencher: true, // imagem ocupa todo o espaço do card
-    nome: "Casa das Carnes", tag: "Açougue", categoria: "Comércio", plano: "D",
-    img: "casaDasCarnes", rot: true,
-    chamada: "Do nosso açougue direto pra sua mesa!",
-    whatsapp: ["(82) 97400-7895"], instagram: ["casadascarnessb"],
-    endereco: "Rua da pista, São Bento • Em frente ao Mercadinho do Bento",
-    busca: "açougue carnes"
+    preencher: true,
+    nome: "Maragogi em sua Cozinha", tag: "Gastronomia",
+    img: "assets/uploads/file_00000000c408820e97d071a5b7fcda5b.png",
+    chamada: "Sua refeição em sua hospedagem",
+    desc: "Café da manhã, almoço e jantar preparados especialmente para você.",
+    whatsapp: ["(82) 98894-5349"],
+    endereco: "São Bento • Maragogi/AL",
+    busca: "cafe da manha almoco jantar refeicao hospedagem"
   },
   grand: {
-    preencher: true, // imagem ocupa todo o espaço do card
-    nome: "Grand Mármore", tag: "Marmoraria", categoria: "Comércio", plano: "D",
-    img: "grand",
-    chamada: "Pias • Balcões • Pisos • Soleiras • Escadas • Banheiros • Revestimentos",
-    whatsapp: ["(81) 98923-1432", "(81) 98657-4652"], instagram: ["grandmarmore"],
-    endereco: "São Bento – Maragogi/AL",
-    busca: "mármores granitos construção"
+    preencher: true,
+    nome: "Grand Mármore", tag: "Marmoraria",
+    img: "assets/uploads/file_000000002e24820eb731da50e39201a2.png",
+    chamada: "Pias • Balcões • Pisos • Soleiras",
+    whatsapp: ["(81) 98923-1432", "(81) 98657-4652"],
+    endereco: "São Bento - Maragogi/AL",
+    busca: "marmores granitos construcao"
   },
-  ja: {
+ ja: {
     nome: "JA Móveis", tag: "Comércio local", categoria: "Comércio", plano: "D",
     img: "jaMoveis",
     chamada: "Móveis para sua casa",
@@ -76,36 +77,24 @@ const ANUNCIANTES = {
     chamada: "Pizza e delivery",
     whatsapp: ["(82) 98201-8816"],
     busca: "pizza delivery restaurante"
-  },
-  buggy: {
-    nome: "Let's Go Buggy", tag: "Passeios", categoria: "Passeios", plano: "E",
-    img: "letsGoBuggy", galeria: ["murilo"],
-    chamada: "Passeios e experiências pela região",
-    desc: "Passeio de buggy com Murilo. Aceita cartões Elo, Hipercard, Mastercard e Visa.",
-    whatsapp: ["(82) 98207-1744", "(82) 98774-0230"], instagram: ["Lets_gobuggy", "Muryllodetorres"],
-    busca: "passeio turismo buggy litoral murilo"
-  },
-  academia: {
-    nome: "Academia 1000 Voltz", tag: "Bem-estar", categoria: "Serviços", plano: "E",
-    img: "academia",
-    chamada: "Saúde, movimento e qualidade de vida",
-    busca: "academia musculação saúde"
-  },
-  cozinha: {
-    nome: "Maragogi em Sua Cozinha", tag: "Gastronomia", categoria: "Gastronomia", plano: "E",
-    img: "cozinha",
-    chamada: "Café da manhã, almoço e jantar na hospedagem",
-    desc: "Café da manhã, almoço e jantar sem preocupação durante as férias, com refeições na hospedagem.",
-    busca: "café da manhã almoço jantar refeições cozinha"
+   },
+academia:{
+  nome: "Passeio de Buggy", tag: "Passeios",
+    img: "assets/uploads/file_0000000089cc820e86583ee9aa622a51.png",
+    chamada: "Praias paradisíacas, piscinas naturais e mirantes",
+    desc: "Conheça as belezas de Maragogi e região com mais aventura, conforto e segurança.",
+    whatsapp: ["(82) 98894-5349"],
+    busca: "passeio turismo buggy litoral maragogi"
   },
   refrigeracao: {
-    nome: "Refrigeração", tag: "Assistência técnica", categoria: "Serviços", plano: "E",
-    img: "refrigeracao",
-    chamada: "Seu eletro em boas mãos!",
-    desc: "Conserto de máquinas de lavar, geladeiras, freezers, micro-ondas e fogões. Reforma de geladeiras e aplicação de película.",
-    busca: "conserto manutenção eletrodomésticos geladeira"
+    nome: "Anuncie Aqui • Portal São Bento", tag: "Comércio local",
+    img: "assets/uploads/file_000000003a6c820ea5455e38b12ee173.png",
+    chamada: "Mais visibilidade para o seu negócio em Maragogi",
+    desc: "Divulgue sua empresa nas seções de Hospedagem, Gastronomia, Passeios, Imóveis e Serviços.",
+    whatsapp: ["(82) 98894-5349"],
+    busca: "anuncie publicidade portal sao bento maragogi"
   },
-  entregas: {
+entregas: {
     nome: "Entregas", tag: "Gás e água", categoria: "Serviços", plano: "E",
     arte: "Distribuidora gás e água • Ligou, Chegou.",
     chamada: "Distribuição de gás e água em São Bento – Maragogi.",
