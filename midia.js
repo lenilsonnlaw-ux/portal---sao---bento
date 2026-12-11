@@ -32,7 +32,7 @@ const MIDIA_REMOTO = "https://portalsaobento.floot.app/_cdn/static/";
 const midiaUrl = key => "midia/" + MIDIA[key];
 
 // Foto aceita em notícias e parceiros: endereço https ou arquivo enviado para a pasta midia/.
-const fotoValida = u => typeof u === "string" && (/^https:\/\/[^\s"'<>]+$/.test(u) || /^midia\/[\w\-\/]+\.(jpe?g|png|webp)$/i.test(u));
+const fotoValida = u => typeof u === "string" && /^(https?:\/\/|\/|assets\/|midia\/|data:image\/)/i.test(u.trim());
 
 // <img> a partir de uma chave do MIDIA ou de um caminho válido, com fallback automático para o site anterior.
 function img(key, alt, cls) {
