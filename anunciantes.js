@@ -21,7 +21,7 @@ const ANUNCIANTES = {
   },
   central: {
     preencher: true,
-    nome: "Luz da Manhã Passeios", tag: "Passeios",
+    nome: "Luz da Manhã Passeios", tag: "Passeios", categoria: "Passeios", plano: "A",
     img: "assets/uploads/file_0000000085c4820ebcbe27fc3afd644a.png",
     chamada: "Croas de São Bento • Maragogi",
     desc: "Passeios marítimos e piscinas naturais nas Croas de São Bento.",
@@ -31,7 +31,7 @@ const ANUNCIANTES = {
   },
   mano: {
     preencher: true,
-    nome: "Restaurante do Mano", tag: "Gastronomia",
+    nome: "Restaurante do Mano", tag: "Gastronomia", categoria: "Gastronomia", plano: "A",
     img: "assets/uploads/file_00000000df44820eb332609e811c8946.png",
     chamada: "Frutos do mar • Desde 1970",
     whatsapp: ["(82) 99391-5683"],
@@ -40,7 +40,7 @@ const ANUNCIANTES = {
   },
   carnes: {
     preencher: true,
-    nome: "Maragogi em sua Cozinha", tag: "Gastronomia",
+    nome: "Maragogi em sua Cozinha", tag: "Gastronomia", nome: "Maragogi em sua Cozinha", tag: "Gastronomia", categoria: "Gastronomia", plano: "B",
     img: "assets/uploads/file_00000000c408820e97d071a5b7fcda5b.png",
     chamada: "Sua refeição em sua hospedagem",
     desc: "Café da manhã, almoço e jantar preparados especialmente para você.",
@@ -51,6 +51,7 @@ const ANUNCIANTES = {
   grand: {
     preencher: true,
     nome: "Grand Mármore", tag: "Marmoraria",
+ categoria: "Comércio", plano: "B",
     img: "assets/uploads/file_000000002e24820eb731da50e39201a2.png",
     chamada: "Pias • Balcões • Pisos • Soleiras",
     whatsapp: ["(81) 98923-1432", "(81) 98657-4652"],
@@ -79,7 +80,7 @@ const ANUNCIANTES = {
     busca: "pizza delivery restaurante"
    },
 academia:{
-  nome: "Passeio de Buggy", tag: "Passeios",
+  nome: "Passeio de Buggy", tag: "Passeios", categoria: "Passeios", plano: "D",
     img: "assets/uploads/file_0000000089cc820e86583ee9aa622a51.png",
     chamada: "Praias paradisíacas, piscinas naturais e mirantes",
     desc: "Conheça as belezas de Maragogi e região com mais aventura, conforto e segurança.",
@@ -88,6 +89,7 @@ academia:{
   },
   refrigeracao: {
     nome: "Anuncie Aqui • Portal São Bento", tag: "Comércio local",
+    categoria: "Comércio", plano: "D",
     img: "assets/uploads/file_000000003a6c820ea5455e38b12ee173.png",
     chamada: "Mais visibilidade para o seu negócio em Maragogi",
     desc: "Divulgue sua empresa nas seções de Hospedagem, Gastronomia, Passeios, Imóveis e Serviços.",
