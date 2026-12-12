@@ -23,10 +23,11 @@ const TOP_SLIDES_BASE = () => [
   newBanner("b-mano","Restaurante do Mano",'<svg viewBox="0 0 180 150" role="img" aria-hidden="true"><circle cx="90" cy="75" r="54" fill="#d97706" opacity=".2"/><path d="M52 84c14-18 52-22 76-4-18 16-54 18-76 4z" fill="#fbbf24"/></svg>',"Gastronomia","RESTAURANTE DO MANO","Frutos do mar • Desde 1970","(82) 99391-5683","São Bento • Maragogi/AL",perfil("mano")),
   newBanner("b-grand","Grand Mármore",'<div class="gm"><div><i>G</i>rand</div><div><i>M</i>ármore</div></div>',"Marmoraria","GRAND MÁRMORE","Pias • Balcões • Pisos • Soleiras","(81) 98923-1432","São Bento • Maragogi/AL",perfil("grand")),
   imageBanner(ADS.central),
-  imageBanner(ADS.carnes),
+  imageBanner(ADS.cozinha)
   imageBanner(ADS.refrigeracao)
 ];
-const TOP_KEYS = ["carnes","central","mano","grand","refrigeracao"];
+const TOP_KEYS = ["carnes","central","mano","grand","cozinha","refrigeracao"];
+
 const TOP_SLIDES = () => TOP_SLIDES_BASE()
   .concat(Object.entries(ANUNCIANTES).filter(([k, x]) => x.plano === "A" && !TOP_KEYS.includes(k)).map(([k]) => imageBanner(ADS[k])));
   
