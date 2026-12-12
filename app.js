@@ -19,7 +19,7 @@ const newBanner = (cls, label, emb, tag, title, line, phone, addr, href) =>
 const imageBanner = a => `<a class="slide slide-img" href="${a.href}"${ext(a.href)}>${img(a.img,"","blur")}${img(a.img,"Imagem integral de divulgação de "+a.name,"full")}</a>`;
 let LOWER = [];
 const TOP_SLIDES_BASE = () => [
-  `<a class="slide b-carnes" href="${perfil("carnes")}" aria-label="Casa das Carnes"><div class="bc-tag">Açougue &amp; Conveniência</div><div class="bc-title">CASA DAS CARNES</div><div class="bc-sub">Cortes selecionados • São Bento • Maragogi/AL</div></a>`,
+  newBanner("b-carnes","Casa das Carnes",'<svg viewBox="0 0 180 150" role="img" aria-hidden="true"><circle cx="90" cy="75" r="54" fill="#ef4444" opacity=".2"/><path d="M48 86c16-24 64-24 84 0-20 14-64 14-84 0z" fill="#f87171"/></svg>',"Açougue & Conveniência","CASA DAS CARNES","Cortes selecionados • São Bento","(82) 99123-4567","São Bento • Maragogi/AL",perfil("carnes")),
   newBanner("b-mano","Restaurante do Mano",'<svg viewBox="0 0 180 150" role="img" aria-hidden="true"><circle cx="90" cy="75" r="54" fill="#d97706" opacity=".2"/><path d="M52 84c14-18 52-22 76-4-18 16-54 18-76 4z" fill="#fbbf24"/></svg>',"Gastronomia","RESTAURANTE DO MANO","Frutos do mar • Desde 1970","(82) 99391-5683","São Bento • Maragogi/AL",perfil("mano")),
   newBanner("b-grand","Grand Mármore",'<div class="gm"><div><i>G</i>rand</div><div><i>M</i>ármore</div></div>',"Marmoraria","GRAND MÁRMORE","Pias • Balcões • Pisos • Soleiras","(81) 98923-1432","São Bento • Maragogi/AL",perfil("grand")),
   imageBanner(ADS.central),
