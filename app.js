@@ -17,18 +17,23 @@ const ADS = Object.fromEntries(Object.entries(ANUNCIANTES_BASE).map(([k, x]) => 
 const newBanner = (cls, label, emb, tag, title, line, phone, addr, href) =>
   `<a class="slide b-new ${cls}" href="${href}" aria-label="${label}"><div class="emb">${emb}</div><div class="copy"><small>${tag}</small><strong>${title}</strong><span>${line}</span></div><div class="cont"><b>${phone}</b><span>${addr}</span></div></a>`;
 const imageBanner = a => `<a class="slide slide-img" href="${a.href}"${ext(a.href)}>${img(a.img,"","blur")}${img(a.img,"Imagem integral de divulgação de "+a.name,"full")}</a>`;
-const TOP_SLIDES_BASE = () => [
-  `<a class="slide b-carnes" href="${perfil("carnes")}" aria-label="Casa das Carnes"><svg viewBox="260 365 410 440" aria-hidden="true"><image data-m="${MIDIA.casaDasCarnes}" href="midia/${MIDIA.casaDasCarnes}" width="1055" height="1424" transform="translate(0 1055) rotate(-90)"></image></svg><div class="slogan">DO NOSSO AÇOUGUE<br>DIRETO PRA SUA MESA!</div><div class="contato"><b>(82) 97400-7895</b><span>@casadascarnessb</span><small>Rua da pista, São Bento<br>Em frente ao Mercadinho do Bento</small></div></a>`,
-  newBanner("b-central","Frigorífico Central da Carne",'<svg viewBox="0 0 180 150" role="img" aria-label="Símbolo estilizado de um boi"><circle cx="90" cy="75" r="68" fill="#fff4e6" stroke="#e8b8a0" stroke-width="4"/><path d="M48 48 Q18 44 18 18 Q39 38 65 30 Q90 19 115 30 Q141 38 162 18 Q162 44 132 48 L145 66 L124 76 L115 116 Q90 140 65 116 L56 76 L35 66 Z" fill="#292323"/><path d="M70 46 Q90 33 110 46 L119 92 Q90 108 61 92 Z" fill="#fff4e6"/><ellipse cx="90" cy="111" rx="28" ry="17" fill="#c6a79a"/><circle cx="78" cy="110" r="4"/><circle cx="102" cy="110" r="4"/><path d="M65 65 L77 70 M115 65 L103 70" stroke="#292323" stroke-width="6" stroke-linecap="round"/></svg>',"Org. Robson Malaquias","Frigorífico Central da Carne","Carnes bovinas, suínas e aves","(82) 99309-6432","Rod. AL 101 Norte, s/n • São Bento • Maragogi/AL",ADS.central.href),
-  newBanner("b-mano","Restaurante do Mano",'<svg viewBox="0 0 180 150" role="img" aria-label="Peixe e ondas"><circle cx="90" cy="70" r="60" fill="none" stroke="#e5d29a" stroke-width="2"/><path d="M28 69 Q77 18 126 69 L155 42 L155 96 L126 69 Q77 120 28 69Z" fill="#e5d29a"/><circle cx="49" cy="65" r="4" fill="#185747"/><path d="M20 120 Q40 105 60 120 T100 120 T140 120 T180 120" fill="none" stroke="#fff" stroke-width="4"/></svg>',"GASTRONOMIA","Restaurante do Mano","Frutos do mar • Desde 1970","(82) 99391-5683","São Bento • Maragogi",ADS.mano.href),
-  newBanner("b-grand","Grand Mármore",'<div class="gm"><div><i>G</i>rand</div><div><i>M</i>ármore</div><small>M A R M O R A R I A</small></div>',"MARMORARIA","Projetos em mármore","Pias • Balcões • Pisos • Soleiras • Escadas • Banheiros • Revestimentos","(81) 98923-1432 • (81) 98657-4652","@grandmarmore • São Bento – Maragogi/AL",ADS.grand.href),
-  imageBanner(ADS.marcos), imageBanner(ADS.ja), imageBanner(ADS.mercadinho), imageBanner(ADS.molinete)
-];
-// Banners da casa só aparecem enquanto o anunciante estiver ativo; parceiros do CRM com plano A entram no fim da rotação.
-const TOP_KEYS = ["carnes","central","mano","grand","marcos","ja","mercadinho","molinete"];
-const TOP_SLIDES = () => TOP_SLIDES_BASE()
-  .concat(Object.entries(ANUNCIANTES).filter(([k, x]) => x.plano === "A" && !TOP_KEYS.includes(k) && x.img).map(([k, x]) => imageBanner({img:x.img, name:x.nome, href:perfil(k)})));
 let LOWER = [];
+const TOP_SLIDES_BASE = () => [
+  `<a class="slide b-carnes" href="${perfil("carnes")}" aria-label="Casa das Carnes"><div class="bc-tag">Açougue &amp; Conveniência</div><div class="bc-title">CASA DAS CARNES</div><div class="bc-sub">Cortes selecionados • São Bento • Maragogi/AL</div></a>`,
+  newBanner("b-mano","Restaurante do Mano",'<svg viewBox="0 0 180 150" role="img" aria-hidden="true"><circle cx="90" cy="75" r="54" fill="#d97706" opacity=".2"/><path d="M52 84c14-18 52-22 76-4-18 16-54 18-76 4z" fill="#fbbf24"/></svg>',"Gastronomia","RESTAURANTE DO MANO","Frutos do mar • Desde 1970","(82) 99391-5683","São Bento • Maragogi/AL",perfil("mano")),
+  newBanner("b-grand","Grand Mármore",'<div class="gm"><div><i>G</i>rand</div><div><i>M</i>ármore</div></div>',"Marmoraria","GRAND MÁRMORE","Pias • Balcões • Pisos • Soleiras","(81) 98923-1432","São Bento • Maragogi/AL",perfil("grand")),
+  imageBanner(ADS.central),
+  imageBanner(ADS.carnes),
+  imageBanner(ADS.refrigeracao)
+];
+const TOP_KEYS = ["carnes","central","mano","grand","refrigeracao"];
+const TOP_SLIDES = () => TOP_SLIDES_BASE()
+  .concat(Object.entries(ANUNCIANTES).filter(([k, x]) => x.plano === "A" && !TOP_KEYS.includes(k)).map(([k]) => imageBanner(ADS[k])));
+  
+
+
+
+
 
 // Guia Comercial: premium primeiro, depois intermediário e compacto
 const ORDEM_PLANO = {A:0, B:0, C:1, D:1, E:2};
