@@ -40,7 +40,16 @@ const ANUNCIANTES = {
   },
   carnes: {
     preencher: true,
-    nome: "Maragogi em sua Cozinha", tag: "Gastronomia", nome: "Maragogi em sua Cozinha", tag: "Gastronomia", categoria: "Gastronomia", plano: "B",
+    nome: "Casa das Carnes", tag: "Açougue & Conveniência", categoria: "Comércio", plano: "A",
+    img: "casaDasCarnes",
+    chamada: "Cortes selecionados • São Bento • Maragogi/AL",
+    whatsapp: ["(82) 99123-4567"],
+    endereco: "São Bento • Maragogi/AL",
+    busca: "casa das carnes acougue churrasco"
+  },
+  cozinha: {
+    preencher: true,
+    nome: "Maragogi em sua Cozinha", tag: "Gastronomia", categoria: "Gastronomia", plano: "A",
     img: "assets/uploads/file_00000000c408820e97d071a5b7fcda5b.png",
     chamada: "Sua refeição em sua hospedagem",
     desc: "Café da manhã, almoço e jantar preparados especialmente para você.",
