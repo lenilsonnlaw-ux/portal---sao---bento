@@ -28,8 +28,7 @@ const TOP_SLIDES_BASE = () => [
 ];
 const TOP_KEYS = ["carnes","central","mano","grand","cozinha","refrigeracao"];
 
-const TOP_SLIDES = () => TOP_SLIDES_BASE()
-  .concat(Object.entries(ANUNCIANTES).filter(([k, x]) => x.plano === "A" && !TOP_KEYS.includes(k)).map(([k]) => imageBanner(ADS[k])));
+const TOP_SLIDES = () => TOP_SLIDES_BASE();
   
 
 
