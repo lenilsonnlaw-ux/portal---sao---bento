@@ -5,7 +5,7 @@ backend:
   name: github
   repo: lenilsonnlaw-ux/portal---sao---bento
   branch: main
-  base_url: https://portalsaobento.com.br
+  base_url: https://www.portalsaobento.com.br
   auth_endpoint: api/auth
   commit_messages:
     create: "Painel: cria {{collection}} {{slug}}"
@@ -15,8 +15,8 @@ backend:
     deleteMedia: "Painel: remove foto {{path}}"
 
 locale: pt
-site_url: https://portalsaobento.com.br
-display_url: https://portalsaobento.com.br
+site_url: https://www.portalsaobento.com.br
+display_url: https://www.portalsaobento.com.br
 
 media_folder: assets/uploads
 public_folder: /assets/uploads
