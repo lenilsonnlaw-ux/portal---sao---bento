@@ -142,8 +142,13 @@ V.noticias = () => {
 };
 V.entrevistas = () => newsBlock("Entrevistas", allNews().filter(n => n.categoria==="Entrevistas"), false);
 
+function shareWa(titulo, resumo, link) {
+  const texto = `*${titulo}*\n\n${resumo ? resumo + "\n\n" : ""}Leia a matéria completa no Portal São Bento:\n${link}`;
+  return `<div style="margin:26px 0 10px;padding:16px;border-top:1px solid #e2e8f0"><p style="margin:0 0 10px;font-size:14px;font-weight:700;color:#475569">Gostou desta matéria? Compartilhe com amigos e grupos:</p><a href="https://whatsapp.com/send?text=$(encodeURIComponent(texto)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#16a34a;color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;text-decoration:none;box-shadow:0 2px 8px rgba(22,163,74,.25)">📲 Compartilhar no WhatsApp</a></div>`;
+}
 function materia(m) {
-  return `<article class="article"><span class="kicker">${m.kicker}</span><h1>${m.manchete}</h1><p class="deck">${m.linhaFina}</p><div class="byline">${m.assinatura}${m.data ? " • Publicado em " + m.data : ""}</div>${m.midia()}<div class="body">${m.corpo}</div></article>`;
+  const link = location.origin + location.pathname + (location.hash || "");
+  return `<article class="article"><span class="kicker">${m.kicker}</span><h1>${m.manchete}</h1><p class="deck">${m.linhaFina}</p><div class="byline">${m.assinatura}${m.data ? " • Publicado em " + m.data : ""}</div>${m.midia()}<div class="body">${m.corpo}</div>${shareWa(m.manchete, m.linhaFina, link)}</article>`;
 }
 function related(id) {
   return `<section class="related"><h2 style="margin:0 0 10px;font-size:24px">Veja também</h2><div class="results">${allNews().filter(n => n.id!==id).slice(0,4).map(n => `<a href="${n.href}"><span class="kicker">${esc(n.categoria)}</span><strong>${esc(n.titulo)}</strong></a>`).join("")}</div><a class="more" href="#noticias">Voltar para notícias</a></section>`;
@@ -153,7 +158,8 @@ function noticiaJson(id) {
   if (!n) return `<section class="wrap section"><p class="empty">Notícia não encontrada.</p><a class="more" href="#noticias">Voltar para notícias</a></section>`;
   const foto = fotoValida(n.foto) ? `<figure class="art-fig"><img src="${esc(n.foto)}" alt="${esc(n.alt)}"></figure>` : "";
   const paras = String(n.texto||"").split(/\n\s*\n|\r?\n/).filter(p => p.trim()).map(p => `<p>${esc(p.trim())}</p>`).join("");
-  return `<article class="article"><span class="kicker">${esc(n.categoria)}${n.data ? " • " + esc(n.data) : ""}</span><h1>${esc(n.titulo)}</h1>${n.resumo ? `<p class="deck">${esc(n.resumo)}</p>` : ""}<div class="byline">Por <strong>${esc(n.autor)}</strong> • Portal São Bento${n.data ? " • Publicado em " + esc(n.data) : ""}</div>${foto}<div class="body">${paras}</div></article>` + related(id);
+  const link = `${location.origin}/#n=${encodeURIComponent(n.id)}`;
+  return `<article class="article"><span class="kicker">${esc(n.categoria)}${n.data ? " • " + esc(n.data) : ""}</span><h1>${esc(n.titulo)}</h1>${n.resumo ? `<p class="deck">${esc(n.resumo)}</p>` : ""}<div class="byline">Por <strong>${esc(n.autor)}</strong> • Portal São Bento${n.data ? " • Publicado em " + esc(n.data) : ""}</div>${foto}<div class="body">${paras}</div>${shareWa(n.titulo, n.resumo, link)}</article>` + related(id);
 }
 
 V.turismo = () => `<section class="wrap section"><span class="kicker">CONHEÇA A REGIÃO</span><h1 class="h-page">Turismo em São Bento</h1><p class="intro">Planeje a visita e descubra as pessoas, a gastronomia e as paisagens que fazem parte do povoado.</p><div class="tiles"><a href="#hospedagem">Onde ficar</a><a href="#gastronomia">Onde comer</a><a href="#passeios">Passeios</a><a href="#guia-comercial">Guia Comercial</a></div></section>` + materia(MATERIAS[0]);
