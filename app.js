@@ -214,7 +214,8 @@ V.anuncie = () => {
 
 const servico = (tipo) => {
   const ag = tipo==="agenda";
-  const posts = allNews().filter(n => n.categoria===(ag ? "Agenda" : "Empregos"));
+  const posts = allNews().filter(n => String(n.categoria||"").toLowerCase().trim() === tipo.toLowerCase());
+
   return `<section class="wrap section"><span class="kicker">PRESTAÇÃO DE SERVIÇO</span><h1 class="h-page">${ag ? "Agenda de São Bento e Maragogi" : "Empregos em São Bento e Maragogi"}</h1><p class="intro">${ag ? "Eventos, cultura e atividades da região." : "Oportunidades de trabalho no comércio, no turismo e nos serviços locais."}</p>
   ${posts.length ? `<div class="cards">${posts.map(newsCard).join("")}</div>` : `<div class="box"><strong>${ag ? "Nenhum evento confirmado no momento." : "Nenhuma vaga confirmada no momento."}</strong><p style="margin:6px 0 10px;color:#4b5f75">${ag ? "Organiza um evento? Envie data, local e contato à equipe editorial." : "Contratando? Envie o cargo, os requisitos e o canal de candidatura à equipe editorial."}</p><a href="${wa(ag ? "Olá! Gostaria de sugerir um evento para a agenda do Portal de São Bento." : "Olá! Gostaria de enviar uma vaga para o Portal de São Bento.")}" target="_blank" rel="noreferrer" style="font-weight:700">${ag ? "Sugerir evento" : "Divulgar vaga"} →</a></div>`}</section>`;
 };
