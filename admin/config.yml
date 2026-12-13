@@ -48,7 +48,7 @@ collections:
     preview_path: "portal.html?n={{slug}}"
     fields:
       - label: "Posição no portal"
-        name: posicao 
+        name: posicao
         widget: select
         default: manchete
         options:
@@ -74,22 +74,7 @@ collections:
           - Agenda
           - Empregos
           - Imóveis
-          - Hospedagem
-          - Gastronomia
-          - Passeios
-          - Entrevistas
-      - &data
-        label: "Data e hora da publicação"
-        name: data
-        widget: datetime
-        date_format: "DD/MM/YYYY"
-        time_format: "HH:mm"
-        picker_utc: false
-      - &autor
-        label: "Autor"
-        name: autor
-        widget: string
-        default: "Redação Portal São Bento"
+         default: "Redação Portal São Bento"
         required: false
       - label: "Foto da manchete"
         name: imagem
@@ -113,7 +98,6 @@ collections:
         widget: markdown
         modes: [rich_text, raw]
         buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
-        editor_components:
 
   # ------------------------------------------
   # 2. MOSAICO LATERAL
@@ -245,7 +229,6 @@ collections:
         widget: markdown
         modes: [rich_text, raw]
         buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
-        editor_components:
 
   # ------------------------------------------
   # 5. VITRINE COMERCIAL / ANUNCIANTES
@@ -311,4 +294,3 @@ collections:
         date_format: "DD/MM/YYYY"
         time_format: "HH:mm"
         picker_utc: false
-
