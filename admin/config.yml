@@ -27,10 +27,6 @@ slug:
   sanitize_replacement: "-"
 
 collections:
-
-  # ------------------------------------------
-  # 1. MANCHETE PRINCIPAL DA CAPA
-  # ------------------------------------------
   - name: manchete
     label: "1 · Manchete Principal da Capa"
     label_singular: "Manchete"
@@ -62,8 +58,7 @@ collections:
         name: resumo
         widget: text
         required: false
-      - &editoria
-        label: "Editoria / Aba do Portal"
+      - label: "Editoria / Aba do Portal"
         name: editoria
         widget: select
         default: Notícias
@@ -74,7 +69,20 @@ collections:
           - Agenda
           - Empregos
           - Imóveis
-         default: "Redação Portal São Bento"
+          - Hospedagem
+          - Gastronomia
+          - Passeios
+          - Entrevistas
+      - label: "Data e hora da publicação"
+        name: data
+        widget: datetime
+        date_format: "DD/MM/YYYY"
+        time_format: "HH:mm"
+        picker_utc: false
+      - label: "Autor"
+        name: autor
+        widget: string
+        default: "Redação Portal São Bento"
         required: false
       - label: "Foto da manchete"
         name: imagem
@@ -82,26 +90,20 @@ collections:
         choose_url: true
         required: false
         hint: "Formato horizontal (1200 × 675 px)"
-      - &alt
-        label: "Descrição da foto (opcional)"
+      - label: "Descrição da foto (opcional)"
         name: alt
         widget: string
         required: false
-      - &legenda
-        label: "Legenda / crédito da foto (opcional)"
+      - label: "Legenda / crédito da foto (opcional)"
         name: legenda
         widget: string
         required: false
-      - &corpo
-        label: "Texto da matéria"
+      - label: "Texto da matéria"
         name: corpo
         widget: markdown
         modes: [rich_text, raw]
         buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
 
-  # ------------------------------------------
-  # 2. MOSAICO LATERAL
-  # ------------------------------------------
   - name: mosaico
     label: "2 · Mosaico Lateral"
     label_singular: "Matéria do mosaico"
@@ -133,21 +135,51 @@ collections:
         name: resumo
         widget: text
         required: false
-      - *editoria
-      - *data
-      - *autor
+      - label: "Editoria / Aba do Portal"
+        name: editoria
+        widget: select
+        default: Notícias
+        options:
+          - Notícias
+          - Comunidade
+          - Turismo
+          - Agenda
+          - Empregos
+          - Imóveis
+          - Hospedagem
+          - Gastronomia
+          - Passeios
+          - Entrevistas
+      - label: "Data e hora da publicação"
+        name: data
+        widget: datetime
+        date_format: "DD/MM/YYYY"
+        time_format: "HH:mm"
+        picker_utc: false
+      - label: "Autor"
+        name: autor
+        widget: string
+        default: "Redação Portal São Bento"
+        required: false
       - label: "Foto do mosaico"
         name: imagem
         widget: image
         choose_url: true
         required: false
-      - *alt
-      - *legenda
-      - *corpo
+      - label: "Descrição da foto (opcional)"
+        name: alt
+        widget: string
+        required: false
+      - label: "Legenda / crédito da foto (opcional)"
+        name: legenda
+        widget: string
+        required: false
+      - label: "Texto da matéria"
+        name: corpo
+        widget: markdown
+        modes: [rich_text, raw]
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
 
-  # ------------------------------------------
-  # 3. ÚLTIMAS NOTÍCIAS
-  # ------------------------------------------
   - name: ultimas
     label: "3 · Últimas Notícias"
     label_singular: "Notícia"
@@ -179,21 +211,51 @@ collections:
         name: resumo
         widget: text
         required: false
-      - *editoria
-      - *data
-      - *autor
+      - label: "Editoria / Aba do Portal"
+        name: editoria
+        widget: select
+        default: Notícias
+        options:
+          - Notícias
+          - Comunidade
+          - Turismo
+          - Agenda
+          - Empregos
+          - Imóveis
+          - Hospedagem
+          - Gastronomia
+          - Passeios
+          - Entrevistas
+      - label: "Data e hora da publicação"
+        name: data
+        widget: datetime
+        date_format: "DD/MM/YYYY"
+        time_format: "HH:mm"
+        picker_utc: false
+      - label: "Autor"
+        name: autor
+        widget: string
+        default: "Redação Portal São Bento"
+        required: false
       - label: "Foto do card"
         name: imagem
         widget: image
         choose_url: true
         required: false
-      - *alt
-      - *legenda
-      - *corpo
+      - label: "Descrição da foto (opcional)"
+        name: alt
+        widget: string
+        required: false
+      - label: "Legenda / crédito da foto (opcional)"
+        name: legenda
+        widget: string
+        required: false
+      - label: "Texto da matéria"
+        name: corpo
+        widget: markdown
+        modes: [rich_text, raw]
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
 
-  # ------------------------------------------
-  # 4. DESCUBRA SÃO BENTO
-  # ------------------------------------------
   - name: descubra
     label: "4 · Descubra São Bento"
     label_singular: "Lugar / roteiro"
@@ -216,23 +278,31 @@ collections:
         name: resumo
         widget: text
         required: false
-      - *data
+      - label: "Data e hora da publicação"
+        name: data
+        widget: datetime
+        date_format: "DD/MM/YYYY"
+        time_format: "HH:mm"
+        picker_utc: false
       - label: "Foto do card"
         name: imagem
         widget: image
         choose_url: true
         required: false
-      - *alt
-      - *legenda
+      - label: "Descrição da foto (opcional)"
+        name: alt
+        widget: string
+        required: false
+      - label: "Legenda / crédito da foto (opcional)"
+        name: legenda
+        widget: string
+        required: false
       - label: "Texto completo"
         name: corpo
         widget: markdown
         modes: [rich_text, raw]
         buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
 
-  # ------------------------------------------
-  # 5. VITRINE COMERCIAL / ANUNCIANTES
-  # ------------------------------------------
   - name: anunciantes
     label: "5 · Vitrine Comercial / Anunciantes"
     label_singular: "Anunciante"
@@ -270,27 +340,3 @@ collections:
           - Hospedagem
           - Passeios
           - Imóveis
-          - Serviços
-      - label: "Banner ou foto do anunciante"
-        name: logo
-        widget: image
-        choose_url: true
-        required: false
-      - label: "Descrição curta"
-        name: descricao
-        widget: text
-        required: false
-      - label: "WhatsApp (só números, com DDD — ex: 82988945349)"
-        name: whatsapp
-        widget: string
-        required: false
-      - label: "Site ou Instagram (opcional)"
-        name: site
-        widget: string
-        required: false
-      - label: "Data de entrada na vitrine"
-        name: data
-        widget: datetime
-        date_format: "DD/MM/YYYY"
-        time_format: "HH:mm"
-        picker_utc: false
