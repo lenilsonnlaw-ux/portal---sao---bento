@@ -49,7 +49,7 @@ jobs:
             });
             const idsNovas = new Set(novas.map(n => n.id));
             const antigasFiltradas = existentes.filter(n => n && n.id && !idsNovas.has(n.id));
-            const final = [...novas.sort((a, b) => String(b.id).localeCompare(String(a.id))), ...antigasFiltradas];
+             = novas.sort((a, b) => String(b.id).localeCompare(String(a.id)));
             fs.writeFileSync("noticias.json", JSON.stringify(final, null, 2));
           '
 
