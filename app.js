@@ -144,8 +144,11 @@ V.entrevistas = () => newsBlock("Entrevistas", allNews().filter(n => n.categoria
 
 function shareWa(titulo, resumo, link) {
   const texto = `*${titulo}*\n\n${resumo ? resumo + "\n\n" : ""}Leia a matéria completa no Portal São Bento:\n${link}`;
-  return `<div style="margin:26px 0 10px;padding:16px;border-top:1px solid #e2e8f0"><p style="margin:0 0 10px;font-size:14px;font-weight:700;color:#475569">Gostou desta matéria? Compartilhe com amigos e grupos:</p><a href="https://whatsapp.com/send?text=$(encodeURIComponent(texto)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#16a34a;color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;text-decoration:none;box-shadow:0 2px 8px rgba(22,163,74,.25)">📲 Compartilhar no WhatsApp</a></div>`;
+  return `<div style="margin:26px 0 10px;padding:16px;border-top:1px solid #e2e8f0"><p style="margin:0 0 10px;font-size:14px;font-weight:700;color:#475569">Gostou desta matéria? Compartilhe com amigos e grupos:</p>
+  <a href="${"https://" + "wa.me/?text=" + encodeURIComponent(texto)}"
+  target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#16a34a;color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;text-decoration:none;box-shadow:0 2px 8px rgba(22,163,74,.25)">📲 Compartilhar no WhatsApp</a></div>`;
 }
+
 function materia(m) {
   const link = location.origin + location.pathname + (location.hash || "");
   return `<article class="article"><span class="kicker">${m.kicker}</span><h1>${m.manchete}</h1><p class="deck">${m.linhaFina}</p><div class="byline">${m.assinatura}${m.data ? " • Publicado em " + m.data : ""}</div>${m.midia()}<div class="body">${m.corpo}</div>${shareWa(m.manchete, m.linhaFina, link)}</article>`;
