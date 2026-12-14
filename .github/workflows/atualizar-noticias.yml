@@ -2,9 +2,10 @@ name: Atualizar noticias.json do Decap CMS
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'content/noticias/**'
+      - "content/noticias/**"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,51 +14,14 @@ jobs:
   build-noticias:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar repositório
-        uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Gerar noticias.json a partir de content/noticias
-        run: |
-          node -e '
-            const fs = require("fs");
-            const path = require("path");
-            const dir = "content/noticias";
-            let existentes = [];
-            try { existentes = JSON.parse(fs.readFileSync("noticias.json", "utf8")); } catch {}
-            const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith(".json")) : [];
-            const novas = files.map(f => {
-              const raw = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
-              const id = f.replace(/\.json$/, "");
-              return {
-                id,
-                posicao: raw.posicao || "ultimas",
-                titulo: raw.titulo || "",
-                resumo: raw.resumo || "",
-                categoria: raw.editoria || raw.categoria || "Notícias",
-                data: raw.data || "",
-                autor: raw.autor || "Redação Portal São Bento",
-                foto: raw.imagem || raw.foto || "",
-                alt: raw.alt || raw.titulo || "",
-                legenda: raw.legenda || "",
-                texto: raw.corpo || raw.texto || ""
-              };
-            });
-            const idsNovas = new Set(novas.map(n => n.id));
-            const antigasFiltradas = existentes.filter(n => n && n.id && !idsNovas.has(n.id));
-const final = novas.sort((a, b) => String(b.id).localeCompare(String(a.id)));
-
-            fs.writeFileSync("noticias.json", JSON.stringify(final, null, 2));
-          '
-
-      - name: Salvar noticias.json atualizado
-        run: |
-          git config user.name "Portal São Bento Bot"
+          node-version: "20"
+      - run: node scripts/build-noticias.js
+      - run: |
+          git config user.name "Portal Sao Bento Bot"
           git config user.email "bot@portalsaobento.com.br"
           git add noticias.json
-          git diff --staged --quiet || git commit -m "Bot: atualiza noticias.json automaticamente"
+          git diff --staged --quiet || git commit -m "Bot: atualiza noticias.json"
           git push
