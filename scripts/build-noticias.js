@@ -26,4 +26,4 @@ const noticias = files
   })
   .sort((a, b) => String(b.id).localeCompare(String(a.id)));
 
-fs.writeFileSync("noticias.json", JSON.
+fs.writeFileSync("noticias.json", JSON.stringify(noticias, null, 2));
