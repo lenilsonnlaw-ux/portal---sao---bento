@@ -256,7 +256,7 @@ function route(first) {
   const q = new URLSearchParams(qs || "").get("q") || "";
   if (raw === "conteudo") { $("#app").focus(); return; }
   if (raw.startsWith("anunciante/")) { S.page = "anunciante"; S.id = raw.slice(11); }
-  else if (raw.startsWith("n/")) { S.page = "n"; S.id = raw.slice(2); }
+  else if (raw.startsWith("n/") || raw.startsWith("n=")) { S.page = "n"; S.id = raw.slice(2); }
   else { const h = slug(raw); S.page = ROUTES.includes(h) ? h : "404"; }
   Object.assign(S, {q, filter: S.page==="guia-comercial" ? q : "", guideCat:"Todas", newsCat:"Todas", propType:"Todos"});
   render();
