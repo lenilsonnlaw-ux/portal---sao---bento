@@ -321,7 +321,7 @@ fetch("noticias.json", {cache:"no-store"}).then(r => r.ok ? r.json() : []).then(
     if (!n || typeof n.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(n.id) || ids.has(n.id) || typeof n.titulo !== "string" || typeof n.texto !== "string") return false;
     ids.add(n.id); return true;
   });
-  if (NOTICIAS.length) render();
+  if (NOTICIAS.length) route(false);
 }).catch(() => {});
 carregarParceiros().then(() => { buildGuide(); buildLower(); render(); });
 
