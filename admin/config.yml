@@ -341,5 +341,24 @@ collections:
           - Passeios
           - Imóveis
           
+    - name: contratos
+    label: "6 · Contratos e Fechamentos"
+    label_singular: "Contrato"
+    folder: content/contratos
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{year}}-{{month}}-{{slug}}"
+    identifier_field: empresa
+    summary: "{{empresa}} — {{status}} (Vence: {{vencimento}})"
+    fields:
+      - { label: "Empresa / Anunciante", name: "empresa", widget: "string" }
+      - { label: "Plano / Espaço", name: "plano", widget: "string" }
+      - { label: "Valor mensal (R$)", name: "valor", widget: "number", value_type: "float" }
+      - { label: "Início do contrato", name: "inicio", widget: "datetime", format: "DD/MM/YYYY", time_format: false }
+      - { label: "Vencimento / Fechamento", name: "vencimento", widget: "datetime", format: "DD/MM/YYYY", time_format: false }
+      - { label: "Status", name: "status", widget: "select", options: ["Em negociação", "Ativo", "A vencer", "Pago", "Encerrado"] }
+      - { label: "Observações e contato", name: "notas", widget: "text", required: false }
 
 
