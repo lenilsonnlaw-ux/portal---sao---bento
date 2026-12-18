@@ -340,8 +340,8 @@ collections:
           - Hospedagem
           - Passeios
           - Imóveis
-
-- name: contratos
+          
+  - name: contratos
     label: "6 · Contratos e Fechamentos"
     label_singular: "Contrato"
     folder: content/contratos
