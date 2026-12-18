@@ -303,12 +303,12 @@ collections:
         modes: [rich_text, raw]
         buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
 
-  - name: anunciantes
-    label: "5 · Vitrine Comercial / Anunciantes"
-    label_singular: "Anunciante"
-    description: "Cartões comerciais e guia de São Bento."
-    folder: content/anunciantes
-    create: true
+   - name: anunciantes
+   label: "5 · Vitrine Comercial / Anunciantes"
+   label_singular: "Anunciante"
+   description: "Cartões comerciais e guia de São Bento."
+   folder: content/anunciantes
+   create: true
     delete: true
     format: json
     extension: json
@@ -340,9 +340,9 @@ collections:
           - Hospedagem
           - Passeios
           - Imóveis
-        
-  - name: contratos
-  label: "6 · Contratos e Fechamentos"
+
+- name: contratos
+    label: "6 · Contratos e Fechamentos"
     label_singular: "Contrato"
     folder: content/contratos
     create: true
