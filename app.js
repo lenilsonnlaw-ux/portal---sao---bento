@@ -27,7 +27,8 @@ const TOP_SLIDES_BASE = () => [
   imageBanner(ADS.cozinha),
   imageBanner(ADS.refrigeracao)
 ];
-const TOP_KEYS = ["portal","central","mano","santaclara","cozinha","refrigeracao"];
+const TOP_KEYS = ["portal","mano","santaclara","central","cozinha","refrigeracao"];
+
 
 
 const TOP_SLIDES = () => TOP_SLIDES_BASE();
