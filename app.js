@@ -20,7 +20,7 @@ const imageBanner = a => `<a class="slide slide-img" href="${a.href}"${ext(a.hre
 let LOWER = [];
 const TOP_SLIDES_BASE = () => [
  `<a class="slide slide-img" href="#inicio"><img src="/assets/uploads/file_00000000f93c820eaaa61841d7db5bf1.png" alt="Portal São Bento: nossa terra, nossa gente" style="width:100%;height:100%;object-fit:cover;display:block"></a>`,
-  Mano",'<svg viewBox="0 0 180 150" role="img" aria-hidden="true"><circle cx="90" cy="75" r="54" fill="#d97706" opacity=".2"/><path d="M52 84c14-18 52-22 76-4-18 16-54 18-76 4z" fill="#fbbf24"/></svg>',"Gastronomia","RESTAURANTE DO MANO","Frutos do mar • Desde 1970","(82) 99391-5683","São Bento • Maragogi/AL",perfil("mano")),
+ newBanner("b-mano","Restaurante do Mano",'<svg viewBox="0 0 180 150" role="img" aria-hidden="true"><circle cx="90" cy="75" r="54" fill="#d97706" opacity=".2"/><path d="M52 84c14-18 52-22 76-4-18 16-54 18-76 4z" fill="#fbbf24"/></svg>',"Gastronomia","RESTAURANTE DO MANO","Frutos do mar • Desde 1970","(82) 99391-5683","São Bento • Maragogi/AL",perfil("mano")),
   newBanner("b-grand","Grand Mármore",'<div class="gm"><div><i>G</i>rand</div><div><i>M</i>ármore</div></div>',"Marmoraria","GRAND MÁRMORE","Pias • Balcões • Pisos • Soleiras","(81) 98923-1432","São Bento • Maragogi/AL",perfil("grand")),
   imageBanner(ADS.central),
   imageBanner(ADS.cozinha),
