@@ -50,7 +50,7 @@ buildGuide();
 // Estado
 let NOTICIAS = [];
 const S = {page:"inicio", q:"", id:"", filter:"", guideCat:"Todas", newsCat:"Todas", propType:"Todos", ad:0, lower:0, paused:matchMedia("(prefers-reduced-motion: reduce)").matches};
-const ROUTES = NAV.map(slug).concadiv(mais recentes) + matérias migradas
+const ROUTES = NAV.map(slug).concat(["busca","guia-comercial","anunciante","n","conteudo"]);
 function allNews() {
   const json = NOTICIAS.map(n => ({id:n.id, href:"#n/"+encodeURIComponent(n.id), categoria:n.categoria||"Notícias", titulo:n.titulo, resumo:n.resumo||"", fotoUrl:fotoValida(n.foto) ? n.foto : "", alt:n.alt||""}));
   const mig = MATERIAS.map(m => ({id:m.id, href:"#"+m.id, categoria:m.categoria, titulo:m.titulo, resumo:m.resumo, foto:m.foto, alt:m.alt, inteira:m.inteira}));
