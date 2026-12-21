@@ -21,12 +21,14 @@ let LOWER = [];
 const TOP_SLIDES_BASE = () => [
  `<a class="slide slide-img" href="#inicio"><img src="/assets/uploads/file_00000000f93c820eaaa61841d7db5bf1.png" alt="Portal São Bento: nossa terra, nossa gente" style="width:100%;height:100%;object-fit:cover;display:block"></a>`,
  newBanner("b-mano","Restaurante do Mano",'<svg viewBox="0 0 180 150" role="img" aria-hidden="true"><circle cx="90" cy="75" r="54" fill="#d97706" opacity=".2"/><path d="M52 84c14-18 52-22 76-4-18 16-54 18-76 4z" fill="#fbbf24"/></svg>',"Gastronomia","RESTAURANTE DO MANO","Frutos do mar • Desde 1970","(82) 99391-5683","São Bento • Maragogi/AL",perfil("mano")),
-  newBanner("b-grand","Grand Mármore",'<div class="gm"><div><i>G</i>rand</div><div><i>M</i>ármore</div></div>',"Marmoraria","GRAND MÁRMORE","Pias • Balcões • Pisos • Soleiras","(81) 98923-1432","São Bento • Maragogi/AL",perfil("grand")),
+ `<a class="slide slide-img" href="https://wa.me/5582999585610" target="_blank" rel="noopener"><img src="/assets/uploads/file_0000000038f8820e9efd6d53149e8ad5.png" alt="Colégio Santa Clara - Matrículas Abertas" style="width:100%;height:100%;object-fit:cover;display:block"></a>`,
+  
   imageBanner(ADS.central),
   imageBanner(ADS.cozinha),
   imageBanner(ADS.refrigeracao)
 ];
-const TOP_KEYS = ["carnes","central","mano","grand","cozinha","refrigeracao"];
+const TOP_KEYS = ["portal","central","mano","santaclara","cozinha","refrigeracao"];
+
 
 const TOP_SLIDES = () => TOP_SLIDES_BASE();
   
@@ -47,9 +49,7 @@ buildGuide();
 // Estado
 let NOTICIAS = [];
 const S = {page:"inicio", q:"", id:"", filter:"", guideCat:"Todas", newsCat:"Todas", propType:"Todos", ad:0, lower:0, paused:matchMedia("(prefers-reduced-motion: reduce)").matches};
-const ROUTES = NAV.map(slug).concat(MATERIAS.map(m => m.id), ["busca"]);
-
-// Lista unificada de notícias: noticias.json (mais recentes) + matérias migradas
+const ROUTES = NAV.map(slug).concadiv(mais recentes) + matérias migradas
 function allNews() {
   const json = NOTICIAS.map(n => ({id:n.id, href:"#n/"+encodeURIComponent(n.id), categoria:n.categoria||"Notícias", titulo:n.titulo, resumo:n.resumo||"", fotoUrl:fotoValida(n.foto) ? n.foto : "", alt:n.alt||""}));
   const mig = MATERIAS.map(m => ({id:m.id, href:"#"+m.id, categoria:m.categoria, titulo:m.titulo, resumo:m.resumo, foto:m.foto, alt:m.alt, inteira:m.inteira}));
