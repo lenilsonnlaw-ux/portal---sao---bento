@@ -325,4 +325,43 @@ fetch("noticias.json", {cache:"no-store"}).then(r => r.ok ? r.json() : []).then(
   if (NOTICIAS.length) route(false);
 }).catch(() => {});
 carregarParceiros().then(() => { buildGuide(); buildLower(); render(); });
+/* ===== Pop-up de abertura (1x por sessão) ===== */
+(function initPopupAnunciante() {
+  const CHAVE_ANUNCIANTE = "pfrefrigeracao";
+  const STORAGE_KEY = "psb_popup_" + CHAVE_ANUNCIANTE;
 
+  if (typeof ANUNCIANTES === "undefined" || !ANUNCIANTES[CHAVE_ANUNCIANTE]) return;
+  if (sessionStorage.getItem(STORAGE_KEY)) return;
+
+  const item = ANUNCIANTES[CHAVE_ANUNCIANTE];
+  const imagem = item.img && item.img.startsWith("http") ? item.img : "/" + String(item.img || "").replace(/^\/+/, "");
+  const tel = Array.isArray(item.whatsapp) && item.whatsapp[0] ? "55" + item.whatsapp[0].replace(/\D/g, "") : "";
+  const link = tel ? ["https://wa.me", tel].join("/") : "#anunciante/" + CHAVE_ANUNCIANTE;
+
+  if (!imagem || imagem === "/") return;
+
+  setTimeout(() => {
+    if (sessionStorage.getItem(STORAGE_KEY)) return;
+    sessionStorage.setItem(STORAGE_KEY, "1");
+
+    const box = document.createElement("div");
+    box.id = "psb-popup-overlay";
+    box.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;";
+    box.innerHTML = `
+      <div style="position:relative;max-width:520px;width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);">
+        <button type="button" aria-label="Fechar" style="position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;z-index:2;">✕</button>
+        <a href="${link}" target="_blank" rel="noopener" style="display:block;">
+          <img src="${imagem}" alt="${item.nome}" style="width:100%;height:auto;display:block;">
+        </a>
+      </div>`;
+
+    const fechar = () => box.remove();
+    box.querySelector("button").addEventListener("click", fechar);
+    box.addEventListener("click", (e) => { if (e.target === box) fechar(); });
+    document.addEventListener("keydown", function esc(e) {
+      if (e.key === "Escape") { fechar(); document.removeEventListener("keydown", esc); }
+    });
+
+    document.body.appendChild(box);
+  }, 1200);
+})();
