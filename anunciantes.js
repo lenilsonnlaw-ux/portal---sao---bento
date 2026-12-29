@@ -57,15 +57,18 @@ const ANUNCIANTES = {
     endereco: "São Bento • Maragogi/AL",
     busca: "cafe da manha almoco jantar refeicao hospedagem"
   },
-  grand: {
+  pfrefrigeracao: {
     preencher: true,
-    nome: "Grand Mármore", tag: "Marmoraria",
- categoria: "Comércio", plano: "B",
-    img: "assets/uploads/file_000000002e24820eb731da50e39201a2.png",
-    chamada: "Pias • Balcões • Pisos • Soleiras",
-    whatsapp: ["(81) 98923-1432", "(81) 98657-4652"],
-    endereco: "São Bento - Maragogi/AL",
-    busca: "marmores granitos construcao"
+    nome: "PF Pai Filho Refrigeração",
+    tag: "Refrigeração",
+    categoria: "Serviços",
+    plano: "B",
+    img: "assets/uploads/IMG-20261229-WA0022.jpg",
+    chamada: "Instalação, manutenção, limpeza e recarga de gás",
+    desc: "Tudo para seu ar-condicionado em residências, comércios e empresas.",
+    whatsapp: ["(82) 98168-5519"],
+    endereco: "São Bento · Maragogi/AL",
+    busca: "pf pai filho refrigeracao ar condicionado instalacao manutencao limpeza gas"
   },
  ja: {
     nome: "JA Móveis", tag: "Comércio local", categoria: "Comércio", plano: "D",
